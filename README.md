@@ -7,11 +7,14 @@
 ### 🚀 Dashboard Ejecutivo End-to-End en Power BI (`PBIP` / `PBIR` / `TMDL` / `DAX` / `HTML Content`)
 
 [![Power BI](https://img.shields.io/badge/Power%20BI-Desktop%20%7C%20PBIP%20%7C%20PBIR-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
+[![Ver Demo en Vivo](https://img.shields.io/badge/🌐%20VER%20DASHBOARD%20EN%20VIVO-Power%20BI%20Interactivo-2E7D32?style=for-the-badge)](https://app.powerbi.com/view?r=eyJrIjoiYTM1ZjJiNzEtOWY1Yi00ZDVlLTkyMDMtYWI2N2RkYjZkNjZkIiwidCI6IjMwOTE4NjllLTFiNWMtNDlhNy1iZWQwLTA1ODJiMjBlYzg0NSIsImMiOjJ9)
 [![TMDL](https://img.shields.io/badge/Modelado-TMDL%20Star%20Schema-1E3A8A?style=for-the-badge&logo=microsoft&logoColor=white)](#)
 [![DAX](https://img.shields.io/badge/DAX-78%20Medidas%20Profesionales-00ACC1?style=for-the-badge)](#)
 [![HTML Content](https://img.shields.io/badge/UI%2FUX-HTML%20Content%20%2B%20Fotos%20HD-E53935?style=for-the-badge&logo=html5&logoColor=white)](#)
 [![SQL Server](https://img.shields.io/badge/SQL%20Server-DW%20%2B%20Excel-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](#)
 [![Moneda](https://img.shields.io/badge/Moneda-RD%24%20(Pesos%20Dominicanos)-2E7D32?style=for-the-badge)](#)
+
+### 🌐 [👉 Abrir Dashboard Interactivo en Vivo (Power BI Service)](https://app.powerbi.com/view?r=eyJrIjoiYTM1ZjJiNzEtOWY1Yi00ZDVlLTkyMDMtYWI2N2RkYjZkNjZkIiwidCI6IjMwOTE4NjllLTFiNWMtNDlhNy1iZWQwLTA1ODJiMjBlYzg0NSIsImMiOjJ9)
 
 </div>
 
