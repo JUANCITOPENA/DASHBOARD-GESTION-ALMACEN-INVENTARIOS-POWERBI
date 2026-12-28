@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "p0_portada",
+    "p1_resumen_stock",
+    "p2_rotacion_abc",
+    "p3_perecederos_merma",
+    "pag_autor",
+    "tt_producto_lote_360",
+    "tt_categoria_detalle",
+    "tt_merma_mensual",
+    "tt_abc_impacto"
+  ],
+  "activePageName": "p0_portada"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Tema_Inventario_JPV",
+  "dataColors": [
+    "#1E88E5",
+    "#F59E0B",
+    "#2E7D32",
+    "#00ACC1",
+    "#E53935",
+    "#7B1FA2",
+    "#0284C7",
+    "#6D4C41"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#111827",
+  "tableAccent": "#1E3A8A",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "*": [
+          {
+            "fontFamily": "Segoe UI"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+table Fact_Inventario_Stock
+	lineageTag: d53a44df-9c6e-5d6c-9f40-1f8bc7450862
+
+	column InventarioID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 60c01e1a-8e4c-591a-91ec-cf16304606ea
+		summarizeBy: none
+		sourceColumn: InventarioID
+
+	column FechaKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8af12eb2-6cd1-5e46-8816-3cb710e864a7
+		summarizeBy: none
+		sourceColumn: FechaKey
+
+	column SucursalKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a131bd20-8197-5399-9470-e70640f354c5
+		summarizeBy: none
+		sourceColumn: SucursalKey
+
+	column ProductoKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4cd4ff41-680f-527f-826d-229d2fc213e5
+		summarizeBy: none
+		sourceColumn: ProductoKey
+
+	column LoteKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dff35f28-376a-5956-84fa-b04c806ba8da
+		summarizeBy: none
+		sourceColumn: LoteKey
+
+	column StockActual
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 250e71a6-f63f-5dae-a79f-5bbb0e15839e
+		summarizeBy: sum
+		sourceColumn: StockActual
+
+	column StockEnTransito
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 69e6a1e8-e4cc-51b9-b1e3-39c0bd04c66f
+		summarizeBy: sum
+		sourceColumn: StockEnTransito
+
+	column ConsumoPromedioDiario
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 3d182a04-4b71-5260-be24-294957457c12
+		summarizeBy: average
+		sourceColumn: ConsumoPromedioDiario
+
+	column ValorCostoTotal_RD
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: d5b9e0f2-2f88-5f5d-9d23-d4cbee088e1c
+		summarizeBy: sum
+		sourceColumn: ValorCostoTotal_RD
+
+	column ValorVentaPotencial_RD
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 3058a857-498d-5302-b5c7-a52fce67bb29
+		summarizeBy: sum
+		sourceColumn: ValorVentaPotencial_RD
+
+	column EstatusStock =
+			VAR _Stock = Fact_Inventario_Stock[StockActual]
+			VAR _Reorden = RELATED(Dim_Productos[PuntoReorden])
+			VAR _Max = RELATED(Dim_Productos[StockMaximo])
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    _Stock = 0, "Agotado",
+			    _Stock <= (_Reorden * 0.5), "Crítico",
+			    _Stock <= _Reorden, "Bajo Stock",
+			    _Stock > _Max, "Sobrestock",
+			    "Óptimo"
+			)
+		dataType: string
+		lineageTag: 738466e6-ad17-53de-a167-2299398a1c88
+
+	column VentanaCaducidad =
+			VAR _Dias = DATEDIFF(RELATED(Dim_Tiempo[Fecha]), RELATED(Dim_Lotes[FechaVencimiento]), DAY)
+			VAR _EsPer = RELATED(Dim_Productos[EsPerecedero])
+			RETURN
+			IF(
+			    _EsPer = 0,
+			    "No Perecedero",
+			    SWITCH(
+			        TRUE(),
+			        _Dias <= 3, "0-3 días (Liquidar)",
+			        _Dias <= 7, "4-7 días (Promoción)",
+			        _Dias <= 15, "8-15 días (Monitorear)",
+			        _Dias <= 30, "16-30 días",
+			        "Fresco (>30 días)"
+			    )
+			)
+		dataType: string
+		lineageTag: 6f4ec065-356f-50bd-aef8-6c6a22e3c301
+
+	partition Fact_Inventario_Stock = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(OrigenExcel), null, true),
+				    Hoja = Origen{[Item="Fact_Inventario_Stock",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"InventarioID", Int64.Type}, {"FechaKey", Int64.Type}, {"SucursalKey", Int64.Type}, {"ProductoKey", Int64.Type}, {"LoteKey", Int64.Type}, {"StockActual", Int64.Type}, {"StockEnTransito", Int64.Type}, {"ConsumoPromedioDiario", type number}, {"ValorCostoTotal_RD", type number}, {"ValorVentaPotencial_RD", type number}})
+				in
+				    Tipos
+

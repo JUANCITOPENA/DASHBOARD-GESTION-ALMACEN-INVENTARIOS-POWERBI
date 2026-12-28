@@ -1,0 +1,42 @@
+relationship 86e9a0d5-626f-5dfe-9e54-3b39c96ca4fe
+	fromColumn: Fact_Inventario_Stock.FechaKey
+	toColumn: Dim_Tiempo.FechaKey
+
+relationship 4b76ad16-c259-5df5-9a99-e76106bc3c6d
+	fromColumn: Fact_Inventario_Stock.SucursalKey
+	toColumn: Dim_Sucursales.SucursalKey
+
+relationship 0347cfcc-2003-5cad-853c-5195249b9bc5
+	fromColumn: Fact_Inventario_Stock.ProductoKey
+	toColumn: Dim_Productos.ProductoKey
+
+relationship a581c4dd-9d9b-5ceb-9a00-0e6ab5f652e2
+	fromColumn: Fact_Inventario_Stock.LoteKey
+	toColumn: Dim_Lotes.LoteKey
+
+relationship d901f5cf-e8e1-594a-906a-dafdcf8d6035
+	fromColumn: Fact_Movimientos_Merma.FechaKey
+	toColumn: Dim_Tiempo.FechaKey
+
+relationship 3c3047aa-f05d-5323-b0fd-97b571cdc972
+	fromColumn: Fact_Movimientos_Merma.SucursalKey
+	toColumn: Dim_Sucursales.SucursalKey
+
+relationship dda77f0a-7300-56ef-8a23-efaabfa6ec02
+	fromColumn: Fact_Movimientos_Merma.ProductoKey
+	toColumn: Dim_Productos.ProductoKey
+
+relationship 9071040e-598b-554b-9db8-f3571e9e7b65
+	fromColumn: Fact_Movimientos_Merma.LoteKey
+	toColumn: Dim_Lotes.LoteKey
+
+relationship ea57cd08-d88b-4530-b055-ecec03af814a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Lotes.FechaIngreso
+	toColumn: LocalDateTable_d092f148-fb28-4f50-b5ba-03af21183cd2.Date
+
+relationship 1c8e7f49-17c5-4c91-8a44-e1c038442157
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Lotes.FechaVencimiento
+	toColumn: LocalDateTable_f4d099a7-5508-4179-ac36-86bc67a62b3f.Date
+

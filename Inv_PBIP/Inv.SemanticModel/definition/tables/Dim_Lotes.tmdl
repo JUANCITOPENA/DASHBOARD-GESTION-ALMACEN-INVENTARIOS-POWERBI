@@ -1,0 +1,72 @@
+table Dim_Lotes
+	lineageTag: 7a92fdbc-ba91-569b-8c0e-e4becd340b15
+
+	column LoteKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2cc8f326-ecc2-5890-9d1c-d1493973502b
+		summarizeBy: none
+		sourceColumn: LoteKey
+
+	column NumeroLote
+		dataType: string
+		lineageTag: f0d8ca3e-0990-5e88-b5c4-7c6793252070
+		summarizeBy: none
+		sourceColumn: NumeroLote
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductoKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 952f1e4f-ec29-5d6f-bb56-6e185ef99fed
+		summarizeBy: count
+		sourceColumn: ProductoKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaIngreso
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 743f1cea-4f0e-589d-a176-14d9fac0e4b0
+		summarizeBy: none
+		sourceColumn: FechaIngreso
+
+		variation Variation
+			isDefault
+			relationship: ea57cd08-d88b-4530-b055-ecec03af814a
+			defaultHierarchy: LocalDateTable_d092f148-fb28-4f50-b5ba-03af21183cd2.'Jerarquía de fechas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaVencimiento
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1fb68292-310d-5c90-89c6-1ae6d9427b27
+		summarizeBy: none
+		sourceColumn: FechaVencimiento
+
+		variation Variation
+			isDefault
+			relationship: 1c8e7f49-17c5-4c91-8a44-e1c038442157
+			defaultHierarchy: LocalDateTable_f4d099a7-5508-4179-ac36-86bc67a62b3f.'Jerarquía de fechas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Lotes = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(OrigenExcel), null, true),
+				    Hoja = Origen{[Item="Dim_Lotes",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"LoteKey", Int64.Type}, {"NumeroLote", type text}, {"ProductoKey", Int64.Type}, {"FechaIngreso", type date}, {"FechaVencimiento", type date}})
+				in
+				    Tipos
+

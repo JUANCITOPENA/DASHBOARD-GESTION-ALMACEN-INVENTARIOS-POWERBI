@@ -1,0 +1,5 @@
+expression OrigenExcel = "C:\\Users\\User\\Desktop\\CARPETA DE TRABAJO DE ANTIGRAVITY CLI-JPV\\DASHBOARD GESTION DE ALMACEN E INVENTARIOS\\DW_Inventario_Perecederos.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4372bbaa-9874-53db-82db-1e3a5cc15836
+
+	annotation PBI_ResultType = Text
+

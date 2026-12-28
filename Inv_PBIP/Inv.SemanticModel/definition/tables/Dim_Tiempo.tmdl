@@ -1,0 +1,78 @@
+table Dim_Tiempo
+	lineageTag: 76300b02-b456-5bf5-8ef0-9976e6a03285
+	dataCategory: Time
+
+	column FechaKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b6958897-74b3-50f0-bf2d-c39e814c4a9f
+		summarizeBy: none
+		sourceColumn: FechaKey
+
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 9decaff0-edef-5b7a-9a3f-8bca27897e73
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: eac957fb-74ad-5e30-a9ca-9e63e225940d
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column Trimestre
+		dataType: string
+		lineageTag: 2cfe8654-83e4-5c16-9fd2-1bf61931f3a8
+		sourceColumn: Trimestre
+
+	column MesNumero
+		dataType: int64
+		formatString: 0
+		lineageTag: 22cc4bc3-1bcf-5117-aa84-982273894d02
+		summarizeBy: none
+		sourceColumn: MesNumero
+
+	column MesNombre
+		dataType: string
+		lineageTag: 75bfe750-eda0-59aa-ae0e-4bee387f70bb
+		sourceColumn: MesNombre
+		sortByColumn: MesNumero
+
+	column MesCorto
+		dataType: string
+		lineageTag: 9dadc1ac-c5ea-5a84-953c-4822e3c4e5cd
+		sourceColumn: MesCorto
+		sortByColumn: MesNumero
+
+	column DiaSemana
+		dataType: string
+		lineageTag: 65ff9db9-6b3c-5687-b2d4-d42be66f2d70
+		sourceColumn: DiaSemana
+
+	column EsFinDeSemana
+		dataType: int64
+		formatString: 0
+		lineageTag: 45815a1e-def2-5c8b-950a-68d79a358e20
+		summarizeBy: none
+		sourceColumn: EsFinDeSemana
+
+	partition Dim_Tiempo = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(OrigenExcel), null, true),
+				    Hoja = Origen{[Item="Dim_Tiempo",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"FechaKey", Int64.Type}, {"Fecha", type date}, {"Anio", Int64.Type}, {"Trimestre", type text}, {"MesNumero", Int64.Type}, {"MesNombre", type text}, {"MesCorto", type text}, {"DiaSemana", type text}, {"EsFinDeSemana", Int64.Type}})
+				in
+				    Tipos
+

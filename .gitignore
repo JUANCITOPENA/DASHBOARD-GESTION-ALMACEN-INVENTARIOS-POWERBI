@@ -1,0 +1,18 @@
+# Excluir archivos de trabajo, prompts y muestras originales
+Prompt_Maestro_Completo_Dashboard_Inventario_PowerBI.md
+Todas_Medidas_DAX_y_HTML_Content_3_Paginas.txt
+Tooltips_HTML_Content_PowerBI.txt
+image_*.jpg
+image_*.png
+
+# Excluir backups y caché local de Power BI Desktop
+.backup/
+**/.backup/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/LocalDateTable_*.tmdl
+**/DateTableTemplate_*.tmdl
+*.tmp
+~$*.xlsx
+.DS_Store
+Thumbs.db

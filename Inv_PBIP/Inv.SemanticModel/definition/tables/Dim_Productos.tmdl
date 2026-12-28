@@ -1,0 +1,89 @@
+table Dim_Productos
+	lineageTag: c5b526c1-f2bb-5f70-9b1d-cbce4b327ff9
+
+	column ProductoKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4e0286c1-93e5-592a-a335-613d97953f58
+		summarizeBy: none
+		sourceColumn: ProductoKey
+
+	column SKU
+		dataType: string
+		lineageTag: 23b738ae-a8c9-53fc-8bc9-d47f3e3950ac
+		sourceColumn: SKU
+
+	column NombreProducto
+		dataType: string
+		lineageTag: 3af599e2-637e-5477-a2df-6f22523c99f0
+		sourceColumn: NombreProducto
+
+	column Categoria
+		dataType: string
+		lineageTag: d64a6c73-42d5-5831-b3a9-122bbd74d1af
+		sourceColumn: Categoria
+
+	column Subcategoria
+		dataType: string
+		lineageTag: 7a66dfb3-df81-5e2c-87c6-1b65992bbb39
+		sourceColumn: Subcategoria
+
+	column EsPerecedero
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b68ba40-5809-585b-80d9-58c66aa765a5
+		summarizeBy: none
+		sourceColumn: EsPerecedero
+
+	column VidaUtilDias
+		dataType: int64
+		formatString: 0
+		lineageTag: eaaeb04b-9f06-5fc0-a609-630848b8bfb0
+		summarizeBy: none
+		sourceColumn: VidaUtilDias
+
+	column ClasificacionABC
+		dataType: string
+		lineageTag: b7e779b6-17aa-512f-9a65-4e0d32000fe0
+		sourceColumn: ClasificacionABC
+
+	column CostoUnitario_RD
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: edb37aab-a9e4-54bf-8c8f-4e84d59cb1dd
+		summarizeBy: none
+		sourceColumn: CostoUnitario_RD
+
+	column PrecioVenta_RD
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 06a9e6e5-2d47-5946-81a8-f63c458d1eab
+		summarizeBy: none
+		sourceColumn: PrecioVenta_RD
+
+	column PuntoReorden
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 9606e60e-b9f1-5da2-a371-6f3a83e7b8c0
+		summarizeBy: sum
+		sourceColumn: PuntoReorden
+
+	column StockMaximo
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 8edff40c-637f-55a5-bdb8-5a4b0db0e796
+		summarizeBy: sum
+		sourceColumn: StockMaximo
+
+	partition Dim_Productos = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(OrigenExcel), null, true),
+				    Hoja = Origen{[Item="Dim_Productos",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"ProductoKey", Int64.Type}, {"SKU", type text}, {"NombreProducto", type text}, {"Categoria", type text}, {"Subcategoria", type text}, {"EsPerecedero", Int64.Type}, {"VidaUtilDias", Int64.Type}, {"ClasificacionABC", type text}, {"CostoUnitario_RD", type number}, {"PrecioVenta_RD", type number}, {"PuntoReorden", Int64.Type}, {"StockMaximo", Int64.Type}})
+				in
+				    Tipos
+

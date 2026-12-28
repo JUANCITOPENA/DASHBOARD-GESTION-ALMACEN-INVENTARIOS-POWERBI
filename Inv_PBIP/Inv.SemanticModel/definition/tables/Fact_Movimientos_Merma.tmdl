@@ -1,0 +1,80 @@
+table Fact_Movimientos_Merma
+	lineageTag: fa4b91a2-e0a0-5428-b86b-08c5ea1b1e82
+
+	column MovimientoID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b75948ca-3f31-56e1-bc1c-3f67ae13a7a2
+		summarizeBy: none
+		sourceColumn: MovimientoID
+
+	column FechaKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0678edef-154a-5a5d-ba7e-f15f1de34739
+		summarizeBy: none
+		sourceColumn: FechaKey
+
+	column SucursalKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b21e3a98-42c0-5e4f-96b6-d11dc9cb1fdf
+		summarizeBy: none
+		sourceColumn: SucursalKey
+
+	column ProductoKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a64489b3-76fc-52e6-902e-c04d2dd3d597
+		summarizeBy: none
+		sourceColumn: ProductoKey
+
+	column LoteKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dd94002b-66aa-50ab-8211-170ef8ed1e11
+		summarizeBy: none
+		sourceColumn: LoteKey
+
+	column TipoMovimiento
+		dataType: string
+		lineageTag: 649e5296-f770-5d08-8ca4-d2ddf15bb271
+		sourceColumn: TipoMovimiento
+
+	column Unidades
+		dataType: int64
+		formatString: #,##0
+		lineageTag: ede20f67-8369-5acd-99e3-4daf45154106
+		summarizeBy: sum
+		sourceColumn: Unidades
+
+	column MontoCosto_RD
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 4bfb01e6-a860-5166-a8d0-26a1c9e8a582
+		summarizeBy: sum
+		sourceColumn: MontoCosto_RD
+
+	column MontoVenta_RD
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 43b56814-885e-5a52-a906-f7aa359e63b3
+		summarizeBy: sum
+		sourceColumn: MontoVenta_RD
+
+	partition Fact_Movimientos_Merma = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(OrigenExcel), null, true),
+				    Hoja = Origen{[Item="Fact_Movimientos_Merma",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"MovimientoID", Int64.Type}, {"FechaKey", Int64.Type}, {"SucursalKey", Int64.Type}, {"ProductoKey", Int64.Type}, {"LoteKey", Int64.Type}, {"TipoMovimiento", type text}, {"Unidades", Int64.Type}, {"MontoCosto_RD", type number}, {"MontoVenta_RD", type number}})
+				in
+				    Tipos
+

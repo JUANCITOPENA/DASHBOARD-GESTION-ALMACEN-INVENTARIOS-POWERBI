@@ -1,0 +1,27 @@
+model Model
+	culture: es-DO
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-DO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Dim_Tiempo","Dim_Sucursales","Dim_Productos","Dim_Lotes","Fact_Inventario_Stock","Fact_Movimientos_Merma","_Medidas","OrigenExcel"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_Tiempo
+ref table Dim_Sucursales
+ref table Dim_Productos
+ref table Dim_Lotes
+ref table Fact_Inventario_Stock
+ref table Fact_Movimientos_Merma
+ref table _Medidas
+ref table DateTableTemplate_176d57b6-d8bf-4d03-aded-dd54f7ecaf64
+ref table LocalDateTable_d092f148-fb28-4f50-b5ba-03af21183cd2
+ref table LocalDateTable_f4d099a7-5508-4179-ac36-86bc67a62b3f
+
+ref cultureInfo es-DO
+
