@@ -151,24 +151,48 @@ erDiagram
 
 ---
 
-## 🔎 8. Los 4 Tooltips Panorámicos (`780 × 540 px`) con Fotos HD
+## 🔎 8. Los 4 Tooltips Panorámicos (`780 × 540 px`) con Fotos HD Reales
 
-Cada tooltip está diseñado a `780 × 540 px` con `padding` inferior generoso (`24px`), tipografía XXL (`18–22px`) y fotografías reales HD de los productos:
+Cada tooltip está diseñado a **`780 × 540 px`** con `padding` inferior generoso (`24px`), tipografía XXL (`18–22px`) y fotografías reales HD de los 18 productos integradas vía `Img_Producto_Base64`:
 
-| Página Tooltip | Medida HTML | Asignado a | Contenido Destacado |
-| :--- | :--- | :--- | :--- |
-| **`TT_Producto_Lote_360`** | `HTML_Tooltip_Producto_360` | Las 3 Tablas Principales y Dispersión ABC | Foto protagonista **`196×196 px`**, KPIs, barra de capacidad con marcador rojo de Punto de Reorden, comparativa Consumo vs. Merma y semáforo FEFO. |
-| **`TT_Categoria_Detalle`** | `HTML_Tooltip_Categoria` | Combo *Rotación vs. Valor por Categoría* (Pág. 1) | 4 KPIs de categoría + **Tabla con fotos `68×68 px`** del Top 3 productos (Stock, Rotación y Valor `RD$`). |
-| **`TT_ABC_Impacto`** | `HTML_Tooltip_ABC` | Combo *Pareto ABC* (Pág. 2) | Header dinámico por Clase A/B/C + 4 KPIs + **Tabla con fotos `68×68 px`** y barra de peso de consumo anual. |
-| **`TT_Merma_Mensual`** | `HTML_Tooltip_Merma_Mes` | Combo *Evolución Mensual de Merma* (Pág. 3) | Desglose Vencimiento vs. Daño + **Tabla con fotos `68×68 px`** del Top 3 productos con mayor merma en el mes. |
+---
+
+### 8.1 `HTML_Tooltip_Producto_360` (`TT_Producto_Lote_360`)
+- **Dónde se usa:** Asignado a las **3 Tablas Principales** (Págs. 1, 2 y 3) y al **Gráfico de Dispersión ABC** (Pág. 2).
+- **Qué muestra:** Foto protagonista **`196×196 px`**, SKU, Categoría/Subcategoría, tipo (Perecedero/Seco), Clase ABC, Valor Stock, Venta Potencial, Rotación/DOH/Margen, barra de capacidad con marcador rojo de Punto de Reorden, comparativa Consumo Anual vs. Merma (`RD$`) y semáforo FEFO.
 
 <div align="center">
-<table>
-  <tr>
-    <td align="center"><img src="docs/capturas/sample_sku_1024.png" width="160"/><br/><sub><b>SKU-1024</b> • Leche Entera UHT 1L</sub></td>
-    <td align="center"><img src="docs/capturas/sample_sku_1115.png" width="160"/><br/><sub><b>SKU-1115</b> • Queso Blanco del País 1kg</sub></td>
-  </tr>
-</table>
+  <img src="docs/capturas/tt_01_producto_360.png" alt="Tooltip Producto 360°" width="760" style="border-radius: 12px;" />
+</div>
+
+---
+
+### 8.2 `HTML_Tooltip_Categoria` (`TT_Categoria_Detalle`)
+- **Dónde se usa:** Asignado al gráfico combinado **`Rotación vs. Valor de Inventario por Categoría`** (Página 1).
+- **Qué muestra:** 4 tarjetas KPI de la categoría (**Valor Stock**, **Consumo Anual**, **Rotación Anual**, **Margen Bruto** + **GMROI**) y tabla ejecutiva con **fotos `68×68 px`** del Top 3 productos por valor.
+
+<div align="center">
+  <img src="docs/capturas/tt_02_categoria_detalle.png" alt="Tooltip Categoría Detalle" width="760" style="border-radius: 12px;" />
+</div>
+
+---
+
+### 8.3 `HTML_Tooltip_ABC` (`TT_ABC_Impacto`)
+- **Dónde se usa:** Asignado al gráfico combinado **`Clasificación ABC: Valor de Consumo y % Acumulado`** (Página 2).
+- **Qué muestra:** Header dinámico por Clase (`A` Ámbar, `B` Azul, `C` Gris), 4 KPIs (**Consumo Anual**, **% Acum. Pareto**, **Rotación Media**, **GMROI**) y tabla con **fotos `68×68 px`** + barra proporcional de consumo del Top 3 productos de esa clase.
+
+<div align="center">
+  <img src="docs/capturas/tt_03_abc_impacto.png" alt="Tooltip Clasificación ABC" width="760" style="border-radius: 12px;" />
+</div>
+
+---
+
+### 8.4 `HTML_Tooltip_Merma_Mes` (`TT_Merma_Mensual`)
+- **Dónde se usa:** Asignado al gráfico combinado **`Evolución Mensual de Merma (RD$) y % Sobre Costo`** (Página 3).
+- **Qué muestra:** Desglose mensual entre **Merma por Vencimiento (`RD$`)** vs. **Merma por Daño (`RD$`)**, porcentaje sobre costo y tabla con **fotos `68×68 px`** del Top 3 productos con mayor merma en el período.
+
+<div align="center">
+  <img src="docs/capturas/tt_04_merma_mensual.png" alt="Tooltip Merma Mensual" width="760" style="border-radius: 12px;" />
 </div>
 
 ---
