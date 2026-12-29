@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p1_donut_estatus",
   "position": {
-    "x": 910,
+    "x": 976,
     "y": 220,
     "z": 41,
     "height": 268,
-    "width": 514,
+    "width": 452,
     "tabOrder": 41
   },
   "visual": {

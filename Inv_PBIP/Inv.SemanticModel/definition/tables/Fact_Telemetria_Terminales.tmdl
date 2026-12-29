@@ -1,0 +1,91 @@
+table Fact_Telemetria_Terminales
+	lineageTag: 889b03ec-cfd9-5bc9-b1ed-b0b6314e8a56
+
+	column TransaccionMovilID
+		dataType: string
+		lineageTag: 5a04ffa9-2cc9-5d08-b803-0d8018d2853b
+		summarizeBy: none
+		sourceColumn: TransaccionMovilID
+
+	column FechaKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 29224cbb-a2e5-5e32-a0db-a7e9de00fd84
+		summarizeBy: none
+		sourceColumn: FechaKey
+
+	column TerminalKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3a06fb41-fdd5-56ec-b51c-71c8d2915b71
+		summarizeBy: none
+		sourceColumn: TerminalKey
+
+	column SucursalKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2cc929a8-fc50-582c-9ef2-f25c60a93348
+		summarizeBy: none
+		sourceColumn: SucursalKey
+
+	column TipoEvento
+		dataType: string
+		lineageTag: 6b7254ff-6355-59ce-9221-ad5306b58d36
+		summarizeBy: none
+		sourceColumn: TipoEvento
+
+	column EstadoSync
+		dataType: string
+		lineageTag: 4c71017d-7aa6-5205-9505-5e0cfbddd0a3
+		summarizeBy: none
+		sourceColumn: EstadoSync
+
+	column LatenciaSegundos
+		dataType: double
+		formatString: 0.0
+		lineageTag: a3ace8bd-424b-5aae-b5df-d97e5fa19847
+		summarizeBy: average
+		sourceColumn: LatenciaSegundos
+
+	column TiempoColaMinutos
+		dataType: double
+		formatString: 0.0
+		lineageTag: 03f51754-0c41-5b33-b075-21eaf5c1b92a
+		summarizeBy: average
+		sourceColumn: TiempoColaMinutos
+
+	column DesfaseRelojMin
+		dataType: int64
+		formatString: 0
+		lineageTag: e0309cca-7300-52ed-a042-ce0ff352ff9e
+		summarizeBy: none
+		sourceColumn: DesfaseRelojMin
+
+	column BateriaPct
+		dataType: int64
+		formatString: 0
+		lineageTag: f6930561-49d3-5dd9-853b-a939216aa189
+		summarizeBy: average
+		sourceColumn: BateriaPct
+
+	column ReintentosEliminados
+		dataType: int64
+		formatString: 0
+		lineageTag: 22e58bc9-2149-5a39-bb57-609635cef266
+		summarizeBy: sum
+		sourceColumn: ReintentosEliminados
+
+	partition Fact_Telemetria_Terminales = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(OrigenExcel), null, true),
+				    Hoja = Origen{[Item="Fact_Telemetria_Terminales",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"TransaccionMovilID", type text}, {"FechaKey", Int64.Type}, {"TerminalKey", Int64.Type}, {"SucursalKey", Int64.Type}, {"TipoEvento", type text}, {"EstadoSync", type text}, {"LatenciaSegundos", type number}, {"TiempoColaMinutos", type number}, {"DesfaseRelojMin", Int64.Type}, {"BateriaPct", Int64.Type}, {"ReintentosEliminados", Int64.Type}})
+				in
+				    Tipos
+

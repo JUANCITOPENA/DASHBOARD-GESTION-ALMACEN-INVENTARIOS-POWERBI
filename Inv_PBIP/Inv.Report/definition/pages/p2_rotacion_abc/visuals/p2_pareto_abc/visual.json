@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p2_pareto_abc",
   "position": {
-    "x": 16,
+    "x": 190,
     "y": 220,
     "z": 40,
     "height": 268,
-    "width": 696,
+    "width": 612,
     "tabOrder": 40
   },
   "visual": {

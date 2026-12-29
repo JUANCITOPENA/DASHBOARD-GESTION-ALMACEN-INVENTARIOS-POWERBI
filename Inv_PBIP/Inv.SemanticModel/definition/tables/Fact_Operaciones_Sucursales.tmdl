@@ -1,0 +1,109 @@
+table Fact_Operaciones_Sucursales
+	lineageTag: 910a2ed7-8b9e-545d-a4e3-055705117780
+
+	column OperacionID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b6214921-5fad-51e7-890c-3e190a21cb31
+		summarizeBy: none
+		sourceColumn: OperacionID
+
+	column FechaKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 80f8f5a1-e905-52f5-96b2-df98e40a18d1
+		summarizeBy: none
+		sourceColumn: FechaKey
+
+	column SucursalOrigenKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a67b8612-0ee3-56f1-a205-c0cbad6f563c
+		summarizeBy: none
+		sourceColumn: SucursalOrigenKey
+
+	column SucursalDestinoKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 65fb81b3-dc6e-5f17-a629-23fc7ef13ac7
+		summarizeBy: none
+		sourceColumn: SucursalDestinoKey
+
+	column GerenteKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9429e5a4-c40f-505b-a341-8921a1712347
+		summarizeBy: none
+		sourceColumn: GerenteKey
+
+	column ProductoKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c97d5284-920e-5d3c-9ea4-8216d5030b97
+		summarizeBy: none
+		sourceColumn: ProductoKey
+
+	column TipoOperacion
+		dataType: string
+		lineageTag: e9c9e50e-534c-580f-b80a-85ec819ad917
+		summarizeBy: none
+		sourceColumn: TipoOperacion
+
+	column TipoIncidencia
+		dataType: string
+		lineageTag: 6b841b16-11bb-5554-ad05-d6a8cafd80c2
+		summarizeBy: none
+		sourceColumn: TipoIncidencia
+
+	column Unidades
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 1d5d7332-2b1e-5c08-9eef-bb04dbdd3b2f
+		summarizeBy: sum
+		sourceColumn: Unidades
+
+	column ValorOperacion_RD
+		dataType: double
+		formatString: #,##0
+		lineageTag: 25fb9782-c1ad-5170-83e5-8bfdecb452e6
+		summarizeBy: sum
+		sourceColumn: ValorOperacion_RD
+
+	column CostoIncidencia_RD
+		dataType: double
+		formatString: #,##0
+		lineageTag: 8dfa2333-e237-5b72-ae10-16b8d5ebe36d
+		summarizeBy: sum
+		sourceColumn: CostoIncidencia_RD
+
+	column HorasDespacho
+		dataType: double
+		formatString: 0.0
+		lineageTag: 6f30db64-2682-5c68-b078-5792de7215b4
+		summarizeBy: average
+		sourceColumn: HorasDespacho
+
+	column CumplioFillRate
+		dataType: int64
+		formatString: 0
+		lineageTag: 5659aa2d-7425-5761-9deb-caa677771499
+		summarizeBy: sum
+		sourceColumn: CumplioFillRate
+
+	partition Fact_Operaciones_Sucursales = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(OrigenExcel), null, true),
+				    Hoja = Origen{[Item="Fact_Operaciones_Sucursales",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"OperacionID", Int64.Type}, {"FechaKey", Int64.Type}, {"SucursalOrigenKey", Int64.Type}, {"SucursalDestinoKey", Int64.Type}, {"GerenteKey", Int64.Type}, {"ProductoKey", Int64.Type}, {"TipoOperacion", type text}, {"TipoIncidencia", type text}, {"Unidades", Int64.Type}, {"ValorOperacion_RD", type number}, {"CostoIncidencia_RD", type number}, {"HorasDespacho", type number}, {"CumplioFillRate", Int64.Type}})
+				in
+				    Tipos
+

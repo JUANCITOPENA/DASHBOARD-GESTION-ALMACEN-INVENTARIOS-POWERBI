@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "pag_autor_main",
   "position": {
-    "x": 180,
-    "y": 76,
+    "x": 189.82935153583617,
+    "y": 76.177474402730383,
     "z": 1000,
-    "height": 520,
-    "width": 1090,
+    "height": 519.72696245733789,
+    "width": 1102.1160409556314,
     "tabOrder": 1000
   },
   "visual": {

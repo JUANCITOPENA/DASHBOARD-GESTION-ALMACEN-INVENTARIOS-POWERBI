@@ -40,3 +40,59 @@ relationship 1c8e7f49-17c5-4c91-8a44-e1c038442157
 	fromColumn: Dim_Lotes.FechaVencimiento
 	toColumn: LocalDateTable_f4d099a7-5508-4179-ac36-86bc67a62b3f.Date
 
+relationship 8de4b56f-62a3-5a54-9ee8-8ab763dd60f8
+	crossFilteringBehavior: bothDirections
+	fromColumn: Dim_Gerentes.SucursalKey
+	toColumn: Dim_Sucursales.SucursalKey
+
+relationship cc04e5ef-573c-56b7-922a-b5b1c29058dd
+	crossFilteringBehavior: bothDirections
+	fromColumn: Dim_Terminales_Moviles.SucursalKey
+	toColumn: Dim_Sucursales.SucursalKey
+
+relationship 066659c3-d494-5ea4-8aea-ff0b0afa169d
+	fromColumn: Dim_Asignacion_Equipos.TerminalKey
+	toColumn: Dim_Terminales_Moviles.TerminalKey
+
+relationship 3d0690e9-58b7-5226-a2a3-04e47a8d1032
+	fromColumn: Fact_Snapshots_Inventario.FechaKey
+	toColumn: Dim_Tiempo.FechaKey
+
+relationship 53f51d7e-e662-5a26-a35c-a1c9606dad39
+	fromColumn: Fact_Snapshots_Inventario.SucursalKey
+	toColumn: Dim_Sucursales.SucursalKey
+
+relationship 21c45e8f-d76b-56ef-a5f4-03f5083e590e
+	fromColumn: Fact_Snapshots_Inventario.ProductoKey
+	toColumn: Dim_Productos.ProductoKey
+
+relationship 2ca70c4b-3f48-542a-a27e-1f7524e37cc3
+	fromColumn: Fact_Operaciones_Sucursales.FechaKey
+	toColumn: Dim_Tiempo.FechaKey
+
+relationship b9d1303b-2744-5c6b-8257-cd8be4e8c32d
+	fromColumn: Fact_Operaciones_Sucursales.SucursalOrigenKey
+	toColumn: Dim_Sucursales.SucursalKey
+
+relationship cfc7f06d-a76e-583a-8c87-874fc519dfb0
+	isActive: false
+	fromColumn: Fact_Operaciones_Sucursales.SucursalDestinoKey
+	toColumn: Dim_Sucursales.SucursalKey
+
+relationship e1c16413-8a4e-5748-8384-e8b62257a61d
+	fromColumn: Fact_Operaciones_Sucursales.ProductoKey
+	toColumn: Dim_Productos.ProductoKey
+
+relationship 5f9738a1-5887-5fc2-8524-adf4d701b542
+	fromColumn: Fact_Telemetria_Terminales.FechaKey
+	toColumn: Dim_Tiempo.FechaKey
+
+relationship 749c4363-7c36-5809-95b3-fbf2e9a10254
+	fromColumn: Fact_Telemetria_Terminales.TerminalKey
+	toColumn: Dim_Terminales_Moviles.TerminalKey
+
+relationship 811cdbef-636c-58ae-8303-a9a00887b580
+	isActive: false
+	fromColumn: Fact_Telemetria_Terminales.SucursalKey
+	toColumn: Dim_Sucursales.SucursalKey
+

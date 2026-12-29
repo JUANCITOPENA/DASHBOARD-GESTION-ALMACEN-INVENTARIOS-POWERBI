@@ -1,0 +1,85 @@
+table Dim_Terminales_Moviles
+	lineageTag: af2eab6e-2c1e-5b8c-9e1d-5e6d16ca663f
+
+	column TerminalKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 828980d2-5cb9-5662-8777-12cfac90e35e
+		summarizeBy: none
+		sourceColumn: TerminalKey
+
+	column CodigoTerminal
+		dataType: string
+		lineageTag: 9d44a650-e5cf-5b08-af85-900b6e37949d
+		summarizeBy: none
+		sourceColumn: CodigoTerminal
+
+	column SucursalKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6061d672-287a-5690-97d2-0c2f33cdaf3d
+		summarizeBy: none
+		sourceColumn: SucursalKey
+
+	column TipoDispositivo
+		dataType: string
+		lineageTag: ca09138d-972e-5c7e-8de5-f3313b5f1066
+		summarizeBy: none
+		sourceColumn: TipoDispositivo
+
+	column TipoOperacion
+		dataType: string
+		lineageTag: 1b1204f0-964a-53ed-918b-efca27c67010
+		summarizeBy: none
+		sourceColumn: TipoOperacion
+
+	column ModeloHardware
+		dataType: string
+		lineageTag: 1a450537-42a7-54d4-b614-7a14771ac4c6
+		summarizeBy: none
+		sourceColumn: ModeloHardware
+
+	column EscanerTipo
+		dataType: string
+		lineageTag: bc548b87-3917-5260-bbdb-2dd18c15deb3
+		summarizeBy: none
+		sourceColumn: EscanerTipo
+
+	column ImpresoraMovil
+		dataType: string
+		lineageTag: fadbe706-07e0-5833-8dbc-6cdfa868b352
+		summarizeBy: none
+		sourceColumn: ImpresoraMovil
+
+	column EstadoMDM
+		dataType: string
+		lineageTag: d7669ad2-ddf7-5597-bdbe-fb85df2a450b
+		summarizeBy: none
+		sourceColumn: EstadoMDM
+
+	column VersionApp
+		dataType: string
+		lineageTag: de70d0e8-3bf0-5538-b75c-c3968e6930ea
+		summarizeBy: none
+		sourceColumn: VersionApp
+
+	column BateriaActualPct
+		dataType: int64
+		formatString: 0
+		lineageTag: 29fb1a58-0a24-5836-bfa8-1d5f052554cf
+		summarizeBy: none
+		sourceColumn: BateriaActualPct
+
+	partition Dim_Terminales_Moviles = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(OrigenExcel), null, true),
+				    Hoja = Origen{[Item="Dim_Terminales_Moviles",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"TerminalKey", Int64.Type}, {"CodigoTerminal", type text}, {"SucursalKey", Int64.Type}, {"TipoDispositivo", type text}, {"TipoOperacion", type text}, {"ModeloHardware", type text}, {"EscanerTipo", type text}, {"ImpresoraMovil", type text}, {"EstadoMDM", type text}, {"VersionApp", type text}, {"BateriaActualPct", Int64.Type}})
+				in
+				    Tipos
+

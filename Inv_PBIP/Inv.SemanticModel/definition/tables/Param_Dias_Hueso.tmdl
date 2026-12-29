@@ -1,0 +1,14 @@
+table Param_Dias_Hueso
+	lineageTag: 9f4c41fa-d9bf-5ced-9e5e-26eab1407fc5
+
+	column DiasHueso
+		dataType: int64
+		formatString: 0
+		lineageTag: 208d77ad-a976-53eb-ba11-fcd0d94db672
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition Param_Dias_Hueso = calculated
+		mode: import
+		source = GENERATESERIES(60, 180, 30)
+

@@ -6,7 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["Dim_Tiempo","Dim_Sucursales","Dim_Productos","Dim_Lotes","Fact_Inventario_Stock","Fact_Movimientos_Merma","_Medidas","OrigenExcel"]
+annotation PBI_QueryOrder = ["Dim_Tiempo","Dim_Sucursales","Dim_Productos","Dim_Lotes","Fact_Inventario_Stock","Fact_Movimientos_Merma","_Medidas","OrigenExcel","Dim_Gerentes","Dim_Terminales_Moviles","Dim_Asignacion_Equipos","Fact_Snapshots_Inventario","Fact_Operaciones_Sucursales","Fact_Telemetria_Terminales"]
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
@@ -22,6 +22,13 @@ ref table _Medidas
 ref table DateTableTemplate_176d57b6-d8bf-4d03-aded-dd54f7ecaf64
 ref table LocalDateTable_d092f148-fb28-4f50-b5ba-03af21183cd2
 ref table LocalDateTable_f4d099a7-5508-4179-ac36-86bc67a62b3f
+ref table Dim_Gerentes
+ref table Dim_Terminales_Moviles
+ref table Dim_Asignacion_Equipos
+ref table Fact_Snapshots_Inventario
+ref table Fact_Operaciones_Sucursales
+ref table Fact_Telemetria_Terminales
+ref table Param_Dias_Hueso
 
 ref cultureInfo es-DO
 

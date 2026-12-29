@@ -1,0 +1,63 @@
+table Dim_Asignacion_Equipos
+	lineageTag: 33dcbc0d-fa05-5130-8e70-26a1c9521829
+
+	column AsignacionKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d548005c-aab2-56a2-8c59-68efacce6b0f
+		summarizeBy: none
+		sourceColumn: AsignacionKey
+
+	column TerminalKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4ca4df80-2f8e-5d83-a326-b2306d02ae7b
+		summarizeBy: none
+		sourceColumn: TerminalKey
+
+	column UsuarioRuta
+		dataType: string
+		lineageTag: 00b64d8e-cc8f-50d9-a7c1-b1d33bc0c49d
+		summarizeBy: none
+		sourceColumn: UsuarioRuta
+
+	column SucursalKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bb68f955-7add-50c9-9290-ab6010011edb
+		summarizeBy: none
+		sourceColumn: SucursalKey
+
+	column FechaInicio
+		dataType: string
+		lineageTag: f0db8707-97a6-5e04-a8ca-cee6e95038d5
+		summarizeBy: none
+		sourceColumn: FechaInicio
+
+	column FechaFin
+		dataType: string
+		lineageTag: 8e7e46ea-f3bc-5747-a2b1-9b3bf25b9111
+		summarizeBy: none
+		sourceColumn: FechaFin
+
+	column EsAsignacionActiva
+		dataType: int64
+		formatString: 0
+		lineageTag: 39bbad21-c7c4-5f18-8b78-d092e2da5865
+		summarizeBy: none
+		sourceColumn: EsAsignacionActiva
+
+	partition Dim_Asignacion_Equipos = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(OrigenExcel), null, true),
+				    Hoja = Origen{[Item="Dim_Asignacion_Equipos",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"AsignacionKey", Int64.Type}, {"TerminalKey", Int64.Type}, {"UsuarioRuta", type text}, {"SucursalKey", Int64.Type}, {"FechaInicio", type text}, {"FechaFin", type text}, {"EsAsignacionActiva", Int64.Type}})
+				in
+				    Tipos
+

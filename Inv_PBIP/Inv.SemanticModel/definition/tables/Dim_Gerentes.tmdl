@@ -1,0 +1,90 @@
+table Dim_Gerentes
+	lineageTag: c5ba2161-4611-59e0-8d6c-14d8adb435a1
+
+	column GerenteKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 381f4137-8127-532d-b8ed-d297eadabd05
+		summarizeBy: none
+		sourceColumn: GerenteKey
+
+	column SucursalKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 66ee6c44-ae36-5dac-a5c9-223b5e368914
+		summarizeBy: none
+		sourceColumn: SucursalKey
+
+	column NombreGerente
+		dataType: string
+		lineageTag: e457112c-826c-5ddb-9e89-71b1632f35f3
+		summarizeBy: none
+		sourceColumn: NombreGerente
+
+	column Genero
+		dataType: string
+		lineageTag: b1fe19b6-e068-5775-80d2-daea8bea548c
+		summarizeBy: none
+		sourceColumn: Genero
+
+	column Edad
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f8c7df7-9224-5493-b6e0-69396c45d4f4
+		summarizeBy: none
+		sourceColumn: Edad
+
+	column AniosExperiencia
+		dataType: int64
+		formatString: 0
+		lineageTag: 478c8428-4556-5c07-a2c3-268b949f001f
+		summarizeBy: none
+		sourceColumn: AniosExperiencia
+
+	column Cargo
+		dataType: string
+		lineageTag: 45a10158-b2f2-581d-989b-e2146dd68f80
+		summarizeBy: none
+		sourceColumn: Cargo
+
+	column MetaFillRate_Pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: a11eda78-e067-5abd-9223-4bb7f64a5f90
+		summarizeBy: none
+		sourceColumn: MetaFillRate_Pct
+
+	column MetaERI_Pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: ca877027-c0a1-5424-b01e-7e2a03b096c4
+		summarizeBy: none
+		sourceColumn: MetaERI_Pct
+
+	column MetaRotacion
+		dataType: double
+		formatString: 0.0
+		lineageTag: 5b7e0dbf-5d0a-5dfe-955b-09706f5dee12
+		summarizeBy: none
+		sourceColumn: MetaRotacion
+
+	column FotoURL
+		dataType: string
+		lineageTag: 454b7f9f-9b2d-50ad-ae04-5b1b246c6b9e
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: FotoURL
+
+	partition Dim_Gerentes = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(OrigenExcel), null, true),
+				    Hoja = Origen{[Item="Dim_Gerentes",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"GerenteKey", Int64.Type}, {"SucursalKey", Int64.Type}, {"NombreGerente", type text}, {"Genero", type text}, {"Edad", Int64.Type}, {"AniosExperiencia", Int64.Type}, {"Cargo", type text}, {"MetaFillRate_Pct", type number}, {"MetaERI_Pct", type number}, {"MetaRotacion", type number}, {"FotoURL", type text}})
+				in
+				    Tipos
+

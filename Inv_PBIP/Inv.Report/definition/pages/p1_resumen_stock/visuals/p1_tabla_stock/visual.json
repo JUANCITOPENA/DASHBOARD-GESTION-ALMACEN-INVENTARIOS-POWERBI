@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p1_tabla_stock",
   "position": {
-    "x": 16,
-    "y": 502,
+    "x": 9.6757679180887379,
+    "y": 501.75767918088741,
     "z": 50,
-    "height": 292,
-    "width": 1408,
+    "height": 292.34641638225258,
+    "width": 1418.1911262798635,
     "tabOrder": 50
   },
   "visual": {

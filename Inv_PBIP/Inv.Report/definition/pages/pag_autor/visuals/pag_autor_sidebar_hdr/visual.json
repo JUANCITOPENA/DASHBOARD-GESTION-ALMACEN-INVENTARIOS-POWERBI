@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "pag_autor_sidebar_hdr",
   "position": {
-    "x": 0,
+    "x": 190,
     "y": 0,
     "z": 120,
     "height": 52,
-    "width": 170,
+    "width": 149,
     "tabOrder": 120
   },
   "visual": {

@@ -1,0 +1,135 @@
+table Fact_Snapshots_Inventario
+	lineageTag: ba7d3200-4c86-57b4-be6e-9808babe420f
+
+	column SnapshotID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ee4edd8e-4387-5858-a930-87e103d77a74
+		summarizeBy: none
+		sourceColumn: SnapshotID
+
+	column FechaKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d927c8f7-77c4-530e-8afb-3f79c296b3cd
+		summarizeBy: none
+		sourceColumn: FechaKey
+
+	column SucursalKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5cca3ed3-bfcd-525f-a989-d792dc6ca97f
+		summarizeBy: none
+		sourceColumn: SucursalKey
+
+	column ProductoKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 72dba577-a80b-5b59-95e9-377bebc5cabb
+		summarizeBy: none
+		sourceColumn: ProductoKey
+
+	column ClasificacionXYZ
+		dataType: string
+		lineageTag: dbf6ffb4-db34-5479-999e-edf7d7cf2872
+		summarizeBy: none
+		sourceColumn: ClasificacionXYZ
+
+	column FechaCreacionSKU
+		dataType: string
+		lineageTag: 46d102ee-35da-5be7-8bdc-0194c509b9e1
+		summarizeBy: none
+		sourceColumn: FechaCreacionSKU
+
+	column DiasSinMovimiento
+		dataType: int64
+		formatString: 0
+		lineageTag: fe923221-f55a-53c7-8631-e9826f8fc10f
+		summarizeBy: none
+		sourceColumn: DiasSinMovimiento
+
+	column StockFisico
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 824bc576-efb3-559d-b864-a9fd74ac1b6a
+		summarizeBy: sum
+		sourceColumn: StockFisico
+
+	column StockComprometido
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 5c9478a8-7cc1-52ed-86ec-3ea8c4bfb4b3
+		summarizeBy: sum
+		sourceColumn: StockComprometido
+
+	column StockEnTransito
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 992240dd-e156-589f-a3ef-52a02d8bb546
+		summarizeBy: sum
+		sourceColumn: StockEnTransito
+
+	column StockBloqueadoCalidad
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4b44e7d6-3ea0-583a-b8d9-09d097652224
+		summarizeBy: sum
+		sourceColumn: StockBloqueadoCalidad
+
+	column StockDisponibleReal
+		dataType: int64
+		formatString: #,##0
+		lineageTag: a24b095f-bd5d-58c4-a5c0-c3f60885322f
+		summarizeBy: sum
+		sourceColumn: StockDisponibleReal
+
+	column StockTeoricoERP
+		dataType: int64
+		formatString: #,##0
+		lineageTag: be95fee2-2dd0-5b6e-88d8-d37b8d6a53fc
+		summarizeBy: sum
+		sourceColumn: StockTeoricoERP
+
+	column ValorStockDisponible_RD
+		dataType: double
+		formatString: #,##0
+		lineageTag: 7c6e073e-9424-539f-94b7-70fef7002b30
+		summarizeBy: sum
+		sourceColumn: ValorStockDisponible_RD
+
+	column CostoVentasPeriodo_RD
+		dataType: double
+		formatString: #,##0
+		lineageTag: 46665b87-2efc-5778-95f6-974a970c2f4b
+		summarizeBy: sum
+		sourceColumn: CostoVentasPeriodo_RD
+
+	column MargenBrutoPeriodo_RD
+		dataType: double
+		formatString: #,##0
+		lineageTag: f3186193-08a1-54b6-b9af-12aa04b4299b
+		summarizeBy: sum
+		sourceColumn: MargenBrutoPeriodo_RD
+
+	column EnQuiebreROP
+		dataType: int64
+		formatString: 0
+		lineageTag: cc6a6659-d903-5eba-865a-661010001a2e
+		summarizeBy: sum
+		sourceColumn: EnQuiebreROP
+
+	partition Fact_Snapshots_Inventario = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(OrigenExcel), null, true),
+				    Hoja = Origen{[Item="Fact_Snapshots_Inventario",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"SnapshotID", Int64.Type}, {"FechaKey", Int64.Type}, {"SucursalKey", Int64.Type}, {"ProductoKey", Int64.Type}, {"ClasificacionXYZ", type text}, {"FechaCreacionSKU", type text}, {"DiasSinMovimiento", Int64.Type}, {"StockFisico", Int64.Type}, {"StockComprometido", Int64.Type}, {"StockEnTransito", Int64.Type}, {"StockBloqueadoCalidad", Int64.Type}, {"StockDisponibleReal", Int64.Type}, {"StockTeoricoERP", Int64.Type}, {"ValorStockDisponible_RD", type number}, {"CostoVentasPeriodo_RD", type number}, {"MargenBrutoPeriodo_RD", type number}, {"EnQuiebreROP", Int64.Type}})
+				in
+				    Tipos
+

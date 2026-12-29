@@ -893,13 +893,521 @@ table _Medidas
 		displayFolder: 05. Tarjetas HTML Content
 		lineageTag: e00674c3-052b-5dd0-b851-6eb995742cc1
 
-	measure 'HTML_Sidebar_Header' =
+	measure HTML_Sidebar_Header =
 			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;display:flex;align-items:center;gap:10px;padding:8px 10px;background:transparent;'>"
 			& "<div style='width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#1E3A8A,#0284C7);display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:800;font-size:13px;flex-shrink:0;'>INV</div>"
 			& "<div><div style='font-size:12px;font-weight:800;color:#1E3A8A;line-height:1.1;'>INVENTARIO 360°</div>"
 			& "<div style='font-size:9.5px;color:#64748B;margin-top:2px;'>Menú Principal</div></div></div>"
 		displayFolder: 06. HTML Headers y Tooltips
 		lineageTag: 9f4e2a10-7b3c-4d5e-8a1b-2c3d4e5f6a7b
+
+	measure 'Stock Disponible Real (Cierre)' =
+			VAR UltFecha = MAX(Fact_Snapshots_Inventario[FechaKey])
+			RETURN COALESCE(CALCULATE(SUM(Fact_Snapshots_Inventario[StockDisponibleReal]), Fact_Snapshots_Inventario[FechaKey] = UltFecha), 0)
+		formatString: #,##0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: bc11112d-388d-5bd3-96c6-7681c4938a28
+
+	measure 'Stock Físico (Cierre)' =
+			VAR UltFecha = MAX(Fact_Snapshots_Inventario[FechaKey])
+			RETURN COALESCE(CALCULATE(SUM(Fact_Snapshots_Inventario[StockFisico]), Fact_Snapshots_Inventario[FechaKey] = UltFecha), 0)
+		formatString: #,##0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 28379d95-3882-521b-90f8-e8a4bfe0da62
+
+	measure 'Stock Comprometido (Cierre)' =
+			VAR UltFecha = MAX(Fact_Snapshots_Inventario[FechaKey])
+			RETURN COALESCE(CALCULATE(SUM(Fact_Snapshots_Inventario[StockComprometido]), Fact_Snapshots_Inventario[FechaKey] = UltFecha), 0)
+		formatString: #,##0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 5db30780-4ea0-5b39-a5b2-3fac382b9150
+
+	measure 'Stock Bloqueado Calidad (Cierre)' =
+			VAR UltFecha = MAX(Fact_Snapshots_Inventario[FechaKey])
+			RETURN COALESCE(CALCULATE(SUM(Fact_Snapshots_Inventario[StockBloqueadoCalidad]), Fact_Snapshots_Inventario[FechaKey] = UltFecha), 0)
+		formatString: #,##0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: efa6857d-881d-5df9-9869-6b714ba67d80
+
+	measure 'Stock En Tránsito (Cierre)' =
+			VAR UltFecha = MAX(Fact_Snapshots_Inventario[FechaKey])
+			RETURN COALESCE(CALCULATE(SUM(Fact_Snapshots_Inventario[StockEnTransito]), Fact_Snapshots_Inventario[FechaKey] = UltFecha), 0)
+		formatString: #,##0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: e668beb0-a6a7-5d20-a608-96938b7973c4
+
+	measure 'ERI %' =
+			VAR UltFecha = MAX(Fact_Snapshots_Inventario[FechaKey])
+			VAR Fis = CALCULATE(SUM(Fact_Snapshots_Inventario[StockFisico]), Fact_Snapshots_Inventario[FechaKey] = UltFecha)
+			VAR Teo = CALCULATE(SUM(Fact_Snapshots_Inventario[StockTeoricoERP]), Fact_Snapshots_Inventario[FechaKey] = UltFecha)
+			RETURN COALESCE(1 - DIVIDE(ABS(Fis - Teo), Teo, 0), 0)
+		formatString: 0.0%
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 17195621-db8e-57e1-8116-32c5f73d5a73
+
+	measure 'Rotación Inventario (x)' =
+			VAR COGS = SUM(Fact_Snapshots_Inventario[CostoVentasPeriodo_RD])
+			VAR InvProm = AVERAGEX(VALUES(Fact_Snapshots_Inventario[FechaKey]), CALCULATE(SUM(Fact_Snapshots_Inventario[ValorStockDisponible_RD])))
+			RETURN COALESCE(DIVIDE(COGS, InvProm, 0), 0)
+		formatString: 0.0"x"
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 6858b538-c7fc-5c1a-a5e9-59f8b0c63cef
+
+	measure 'DOH (Días Inventario)' =
+			VAR Rot = [Rotación Inventario (x)]
+			RETURN COALESCE(DIVIDE(365, Rot, 0), 0)
+		formatString: 0.0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 2417c380-2b41-592a-99cc-e1117d4d6c7c
+
+	measure GMROI =
+			VAR Margen = SUM(Fact_Snapshots_Inventario[MargenBrutoPeriodo_RD])
+			VAR InvProm = AVERAGEX(VALUES(Fact_Snapshots_Inventario[FechaKey]), CALCULATE(SUM(Fact_Snapshots_Inventario[ValorStockDisponible_RD])))
+			RETURN COALESCE(DIVIDE(Margen, InvProm, 0), 0)
+		formatString: 0.00
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 76b6814f-87fc-5e6d-8fec-a72a388b311e
+
+	measure 'SKUs en Quiebre ROP' =
+			VAR UltFecha = MAX(Fact_Snapshots_Inventario[FechaKey])
+			RETURN COALESCE(CALCULATE(SUM(Fact_Snapshots_Inventario[EnQuiebreROP]), Fact_Snapshots_Inventario[FechaKey] = UltFecha), 0)
+		formatString: #,##0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 8bd057d5-ad3a-52a3-9e3a-664703e5d280
+
+	measure 'SKUs Hueso (Dead Stock)' =
+			VAR UltFecha = MAX(Fact_Snapshots_Inventario[FechaKey])
+			VAR Umbral = SELECTEDVALUE(Param_Dias_Hueso[DiasHueso], 90)
+			RETURN COALESCE(CALCULATE(COUNTROWS(Fact_Snapshots_Inventario), Fact_Snapshots_Inventario[FechaKey] = UltFecha, Fact_Snapshots_Inventario[DiasSinMovimiento] >= Umbral, Fact_Snapshots_Inventario[FechaCreacionSKU] < "2026-11-01"), 0)
+		formatString: #,##0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 919ccb1e-87cb-59dc-bff8-b03a94aa6c4b
+
+	measure 'Entradas (Und)' = COALESCE(CALCULATE(SUM(Fact_Operaciones_Sucursales[Unidades]), Fact_Operaciones_Sucursales[TipoOperacion] = "Entrada"), 0)
+		formatString: #,##0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: e0adcd5f-dacc-520f-b674-c2a63c3e9216
+
+	measure 'Salidas (Und)' = COALESCE(CALCULATE(SUM(Fact_Operaciones_Sucursales[Unidades]), Fact_Operaciones_Sucursales[TipoOperacion] = "Salida"), 0)
+		formatString: #,##0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 0fc87519-769f-56b0-a008-9fb472177db9
+
+	measure 'Despachos (Und)' = COALESCE(CALCULATE(SUM(Fact_Operaciones_Sucursales[Unidades]), Fact_Operaciones_Sucursales[TipoOperacion] = "Despacho"), 0)
+		formatString: #,##0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 22b715b0-c14d-5b75-a0ed-a6422a85079c
+
+	measure 'Transferencias Enviadas (Und)' = COALESCE(CALCULATE(SUM(Fact_Operaciones_Sucursales[Unidades]), Fact_Operaciones_Sucursales[TipoOperacion] = "Transferencia Enviada"), 0)
+		formatString: #,##0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: a5bafd56-55bf-580f-a933-3719143905ad
+
+	measure 'Transferencias Recibidas (Und)' = COALESCE(CALCULATE(SUM(Fact_Operaciones_Sucursales[Unidades]), Fact_Operaciones_Sucursales[TipoOperacion] = "Transferencia Recibida", USERELATIONSHIP(Fact_Operaciones_Sucursales[SucursalDestinoKey], Dim_Sucursales[SucursalKey])), 0)
+		formatString: #,##0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 476b94a0-9801-5f0b-bf7c-4c983d4817d0
+
+	measure 'Devoluciones Buen Estado (Und)' = COALESCE(CALCULATE(SUM(Fact_Operaciones_Sucursales[Unidades]), Fact_Operaciones_Sucursales[TipoOperacion] = "Devolución Buen Estado"), 0)
+		formatString: #,##0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 980958e5-914a-5bbc-a6a0-f6ae859841a2
+
+	measure 'Devoluciones Avería/Vencido (Und)' = COALESCE(CALCULATE(SUM(Fact_Operaciones_Sucursales[Unidades]), Fact_Operaciones_Sucursales[TipoOperacion] = "Devolución Avería/Vencido"), 0)
+		formatString: #,##0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 272d50ed-a833-58e9-af06-e0046a293cac
+
+	measure 'Costo Incidencias (RD$)' = COALESCE(SUM(Fact_Operaciones_Sucursales[CostoIncidencia_RD]), 0)
+		formatString: #,##0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 800a55d4-f82c-5a6a-a2e2-d793d3a7882b
+
+	measure 'Fill Rate %' = COALESCE(DIVIDE(SUM(Fact_Operaciones_Sucursales[CumplioFillRate]), COUNTROWS(Fact_Operaciones_Sucursales), 0), 0)
+		formatString: 0.0%
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: e09f5efa-9472-5c43-9e2f-101e0bc18b9d
+
+	measure 'Tasa Merma Operativa %' = COALESCE(DIVIDE(SUM(Fact_Operaciones_Sucursales[CostoIncidencia_RD]), SUM(Fact_Operaciones_Sucursales[ValorOperacion_RD]), 0), 0)
+		formatString: 0.0%
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 0786ad3f-b6dc-54c5-b538-b92189abdb70
+
+	measure 'Score Gerencial (0-100)' =
+			VAR sFill = MIN(1, DIVIDE([Fill Rate %], 0.96, 0)) * 35
+			VAR sERI = MIN(1, DIVIDE([ERI %], 0.99, 0)) * 25
+			VAR sRot = MIN(1, DIVIDE([Rotación Inventario (x)], 10, 0)) * 25
+			VAR sMerma = MAX(0, 1 - DIVIDE([Tasa Merma Operativa %], 0.10, 0)) * 15
+			RETURN COALESCE(ROUND(sFill + sERI + sRot + sMerma, 1), 0)
+		formatString: 0.0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 1c021116-f37f-55f0-abeb-9acae7635462
+
+	measure 'Ranking Gerente' = RANKX(ALL(Dim_Sucursales[NombreSucursal]), [Score Gerencial (0-100)], , DESC, DENSE)
+		formatString: 0
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: af15e3a2-d59b-554f-9f06-8b6c0384cae1
+
+	measure 'Transacciones Móviles' = COALESCE(COUNTROWS(Fact_Telemetria_Terminales), 0)
+		formatString: #,##0
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: 0c9845ed-6c4f-50a1-86cf-773c87a427c5
+
+	measure 'Tasa Sincronización %' = COALESCE(DIVIDE(CALCULATE(COUNTROWS(Fact_Telemetria_Terminales), Fact_Telemetria_Terminales[EstadoSync] = "Sincronizado"), COUNTROWS(Fact_Telemetria_Terminales), 0), 0)
+		formatString: 0.0%
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: 17b7b94f-e261-57ed-aa25-c599c9875789
+
+	measure 'Latencia Promedio (s)' = COALESCE(AVERAGE(Fact_Telemetria_Terminales[LatenciaSegundos]), 0)
+		formatString: 0.0"s"
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: c5c8184f-6002-57d6-97d5-e994c44bbc28
+
+	measure 'Colas Atascadas (>30m)' = COALESCE(CALCULATE(COUNTROWS(Fact_Telemetria_Terminales), Fact_Telemetria_Terminales[TiempoColaMinutos] > 30), 0)
+		formatString: #,##0
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: ffcba719-5135-515a-b4ff-f3595f10b291
+
+	measure 'Alertas Desfase Reloj' = COALESCE(CALCULATE(COUNTROWS(Fact_Telemetria_Terminales), Fact_Telemetria_Terminales[DesfaseRelojMin] <> 0), 0)
+		formatString: #,##0
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: 700bdf61-0df9-5e32-a16e-6c3810b0d2de
+
+	measure 'Equipos Batería Crítica' = COALESCE(CALCULATE(COUNTROWS(Dim_Terminales_Moviles), Dim_Terminales_Moviles[BateriaActualPct] < 20), 0)
+		formatString: #,##0
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: 9352c03f-74f5-5bac-bed2-7acfec656963
+
+	measure 'Reintentos Eliminados (ETL)' = COALESCE(SUM(Fact_Telemetria_Terminales[ReintentosEliminados]), 0)
+		formatString: #,##0
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: 755bb5d3-f396-5f5a-8b24-a7a4e41497ee
+
+	measure HTML_Header_P4 =
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:transparent;padding:4px 4px;display:flex;flex-direction:column;justify-content:center;'>"
+			& "<div style='font-size:17px;font-weight:800;color:#0F172A;letter-spacing:-0.2px;'>🏢 Sucursales, Gerentes y Rotación 360°</div>"
+			& "<div style='font-size:10.5px;color:#64748B;margin-top:2px;'>Desempeño Gerencial • Entradas/Salidas • Transferencias • Incidencias</div></div>"
+		displayFolder: 09. HTML Content V2
+		lineageTag: 50f4474c-3d6e-5516-aff6-e8ac0373b563
+
+	measure HTML_Header_P5 =
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:transparent;padding:4px 4px;display:flex;flex-direction:column;justify-content:center;'>"
+			& "<div style='font-size:17px;font-weight:800;color:#0F172A;letter-spacing:-0.2px;'>📱 Terminales Móviles (MDM) y Trazabilidad</div>"
+			& "<div style='font-size:10.5px;color:#64748B;margin-top:2px;'>Handhelds • Preventa/Autoventa • Latencia ERP • Colas y Reloj</div></div>"
+		displayFolder: 09. HTML Content V2
+		lineageTag: 9f9a11fe-7477-5140-8c42-428828f85436
+
+	measure HTML_KPI_P4_1 =
+			VAR Val = [Fill Rate %]
+			VAR Col = IF(Val >= 0.95, "#10B981", IF(Val >= 0.92, "#F59E0B", "#EF4444"))
+			RETURN "<div style='position:fixed;inset:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:10px;border-left:5px solid " & Col & ";padding:10px 14px;box-shadow:0 2px 6px rgba(15,23,42,0.06);'>"
+			& "<div style='font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;'>🎯 Fill Rate (Servicio)</div>"
+			& "<div style='font-size:22px;font-weight:800;color:#0F172A;margin-top:2px;'>" & FORMAT(Val, "0.0%") & "</div>"
+			& "<div style='font-size:9.5px;color:" & Col & ";font-weight:700;margin-top:2px;'>Meta Enterprise: &gt; 95.0%</div></div>"
+		displayFolder: 09. HTML Content V2
+		lineageTag: ca1491b6-6d74-5b8d-a3c4-cbdca0a712ee
+
+	measure HTML_KPI_P4_2 =
+			VAR Val = [GMROI]
+			VAR Col = IF(Val >= 1.5, "#10B981", "#F59E0B")
+			RETURN "<div style='position:fixed;inset:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:10px;border-left:5px solid " & Col & ";padding:10px 14px;box-shadow:0 2px 6px rgba(15,23,42,0.06);'>"
+			& "<div style='font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;'>💰 GMROI (Retorno Stock)</div>"
+			& "<div style='font-size:22px;font-weight:800;color:#0F172A;margin-top:2px;'>" & FORMAT(Val, "0.00") & "x</div>"
+			& "<div style='font-size:9.5px;color:" & Col & ";font-weight:700;margin-top:2px;'>Meta: &gt; 1.00x rentable</div></div>"
+		displayFolder: 09. HTML Content V2
+		lineageTag: 83cbbc73-30f7-5450-b3b9-536521b52b1b
+
+	measure HTML_KPI_P4_3 =
+			VAR Val = [ERI %]
+			VAR Col = IF(Val >= 0.985, "#10B981", "#F59E0B")
+			RETURN "<div style='position:fixed;inset:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:10px;border-left:5px solid " & Col & ";padding:10px 14px;box-shadow:0 2px 6px rgba(15,23,42,0.06);'>"
+			& "<div style='font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;'>📋 Exactitud ERI %</div>"
+			& "<div style='font-size:22px;font-weight:800;color:#0F172A;margin-top:2px;'>" & FORMAT(Val, "0.0%") & "</div>"
+			& "<div style='font-size:9.5px;color:" & Col & ";font-weight:700;margin-top:2px;'>Físico vs. Teórico ERP</div></div>"
+		displayFolder: 09. HTML Content V2
+		lineageTag: b107b0d8-2bcf-544b-bab4-7fe893bcc483
+
+	measure HTML_KPI_P4_4 =
+			VAR Rot = [Rotación Inventario (x)]
+			VAR Doh = [DOH (Días Inventario)]
+			VAR Umb = SELECTEDVALUE(Param_Dias_Hueso[DiasHueso], 90)
+			RETURN "<div style='position:fixed;inset:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:10px;border-left:5px solid #2563EB;padding:10px 14px;box-shadow:0 2px 6px rgba(15,23,42,0.06);'>"
+			& "<div style='font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;'>🔄 Rotación / DOH</div>"
+			& "<div style='font-size:22px;font-weight:800;color:#0F172A;margin-top:2px;'>" & FORMAT(Rot, "0.0") & "x <span style='font-size:12px;color:#2563EB;'>(" & FORMAT(Doh, "0") & "d)</span></div>"
+			& "<div style='font-size:9.5px;color:#475569;font-weight:700;margin-top:2px;'>Quiebres: " & FORMAT([SKUs en Quiebre ROP], "#,##0") & " | <span style='color:#DC2626;'>Huesos (≥" & Umb & "d): " & FORMAT([SKUs Hueso (Dead Stock)], "#,##0") & "</span></div></div>"
+		displayFolder: 09. HTML Content V2
+		lineageTag: 86919d02-f253-5832-ac61-1a5f40224c63
+
+	measure HTML_KPI_P4_5 =
+			VAR Val = [Costo Incidencias (RD$)]
+			VAR Mer = [Tasa Merma Operativa %]
+			RETURN "<div style='position:fixed;inset:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:10px;border-left:5px solid #DC2626;padding:10px 14px;box-shadow:0 2px 6px rgba(15,23,42,0.06);'>"
+			& "<div style='font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;'>⚠️ Costo Incidencias</div>"
+			& "<div style='font-size:19px;font-weight:800;color:#991B1B;margin-top:4px;'>RD$ " & FORMAT(Val, "#,##0") & "</div>"
+			& "<div style='font-size:9.5px;color:#DC2626;font-weight:700;margin-top:2px;'>Tasa Merma: " & FORMAT(Mer, "0.0%") & "</div></div>"
+		displayFolder: 09. HTML Content V2
+		lineageTag: 96998f0c-186f-533e-965a-4e405e473e31
+
+	measure HTML_Podio_Top3_Gerentes =
+			VAR Top3 = TOPN(3, ADDCOLUMNS(SUMMARIZE(Dim_Gerentes, Dim_Gerentes[NombreGerente], Dim_Gerentes[FotoURL], Dim_Gerentes[Edad], Dim_Gerentes[Cargo], Dim_Sucursales[NombreSucursal]), "Score", [Score Gerencial (0-100)], "Fill", [Fill Rate %], "Rot", [Rotación Inventario (x)]), [Score], DESC, Dim_Gerentes[NombreGerente], ASC)
+			VAR Filas = CONCATENATEX(Top3,
+			    VAR rk = RANKX(Top3, [Score], , DESC, DENSE)
+			    VAR med = SWITCH(rk, 1, "🥇 #1", 2, "🥈 #2", "🥉 #3")
+			    VAR bg = SWITCH(rk, 1, "#FEF9C3", 2, "#F1F5F9", "#FFEDD5")
+			    VAR bdr = SWITCH(rk, 1, "#EAB308", 2, "#94A3B8", "#F97316")
+			    RETURN "<div style='display:flex;align-items:center;gap:10px;background:" & bg & ";border-left:4px solid " & bdr & ";border-radius:8px;padding:7px 10px;margin-bottom:7px;'>"
+			    & "<img src='" & Dim_Gerentes[FotoURL] & "' style='width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid " & bdr & ";flex-shrink:0;'/>"
+			    & "<div style='flex:1;min-width:0;'>"
+			    & "<div style='display:flex;justify-content:space-between;align-items:center;'>"
+			    & "<span style='font-size:12px;font-weight:800;color:#0F172A;'>" & med & " " & Dim_Gerentes[NombreGerente] & "</span>"
+			    & "<span style='background:#0F172A;color:#FFFFFF;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:99px;'>" & FORMAT([Score], "0.0") & " pts</span></div>"
+			    & "<div style='font-size:9.5px;color:#475569;margin-top:2px;'>" & Dim_Sucursales[NombreSucursal] & " • " & Dim_Gerentes[Edad] & " años</div>"
+			    & "<div style='font-size:9.5px;color:#1E3A8A;font-weight:700;margin-top:2px;'>Fill Rate: " & FORMAT([Fill], "0.0%") & " | Rotación: " & FORMAT([Rot], "0.0") & "x</div>"
+			    & "</div></div>",
+			    "", [Score], DESC)
+			RETURN "<div style='position:fixed;inset:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:10px;padding:10px 12px;box-shadow:0 2px 6px rgba(15,23,42,0.06);overflow:hidden;'>"
+			& "<div style='font-size:12px;font-weight:800;color:#0F172A;margin-bottom:8px;'>🏆 PODIO TOP 3 GERENTES DE SUCURSAL</div>"
+			& Filas & "</div>"
+		displayFolder: 09. HTML Content V2
+		lineageTag: 7e1130f7-aad3-5d19-afd0-ab592a505430
+
+	measure HTML_KPI_P5_1 =
+			VAR Val = [Tasa Sincronización %]
+			VAR Col = IF(Val >= 0.97, "#10B981", "#F59E0B")
+			RETURN "<div style='position:fixed;inset:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:10px;border-left:5px solid " & Col & ";padding:10px 14px;box-shadow:0 2px 6px rgba(15,23,42,0.06);'>"
+			& "<div style='font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;'>📡 Tasa Sincronización</div>"
+			& "<div style='font-size:22px;font-weight:800;color:#0F172A;margin-top:2px;'>" & FORMAT(Val, "0.0%") & "</div>"
+			& "<div style='font-size:9.5px;color:" & Col & ";font-weight:700;margin-top:2px;'>Objetivo: ~100% ERP</div></div>"
+		displayFolder: 09. HTML Content V2
+		lineageTag: 73d8944c-6fb9-5b76-be5f-63cd76bd49b4
+
+	measure HTML_KPI_P5_2 =
+			VAR Val = [Latencia Promedio (s)]
+			RETURN "<div style='position:fixed;inset:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:10px;border-left:5px solid #0284C7;padding:10px 14px;box-shadow:0 2px 6px rgba(15,23,42,0.06);'>"
+			& "<div style='font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;'>⏱️ Latencia Promedio</div>"
+			& "<div style='font-size:22px;font-weight:800;color:#0F172A;margin-top:2px;'>" & FORMAT(Val, "0.0") & " seg</div>"
+			& "<div style='font-size:9.5px;color:#0284C7;font-weight:700;margin-top:2px;'>Reintentos ETL: " & FORMAT([Reintentos Eliminados (ETL)], "#,##0") & "</div></div>"
+		displayFolder: 09. HTML Content V2
+		lineageTag: 8c2666d9-bdb6-523e-8546-a4772a7cbf1c
+
+	measure HTML_KPI_P5_3 =
+			VAR Val = [Colas Atascadas (>30m)]
+			RETURN "<div style='position:fixed;inset:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:10px;border-left:5px solid #DC2626;padding:10px 14px;box-shadow:0 2px 6px rgba(15,23,42,0.06);'>"
+			& "<div style='font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;'>🚨 Colas Atascadas (&gt;30m)</div>"
+			& "<div style='font-size:22px;font-weight:800;color:#991B1B;margin-top:2px;'>" & FORMAT(Val, "#,##0") & "</div>"
+			& "<div style='font-size:9.5px;color:#DC2626;font-weight:700;margin-top:2px;'>Acción inmediata en ruta</div></div>"
+		displayFolder: 09. HTML Content V2
+		lineageTag: 2ef2fb72-37d2-5002-915f-8008a6e7bac1
+
+	measure HTML_KPI_P5_4 =
+			VAR Val = [Alertas Desfase Reloj]
+			RETURN "<div style='position:fixed;inset:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:10px;border-left:5px solid #F59E0B;padding:10px 14px;box-shadow:0 2px 6px rgba(15,23,42,0.06);'>"
+			& "<div style='font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;'>🕒 Desfase Reloj Móvil</div>"
+			& "<div style='font-size:22px;font-weight:800;color:#B45309;margin-top:2px;'>" & FORMAT(Val, "#,##0") & "</div>"
+			& "<div style='font-size:9.5px;color:#B45309;font-weight:700;margin-top:2px;'>Hora local vs. Servidor ERP</div></div>"
+		displayFolder: 09. HTML Content V2
+		lineageTag: 4424db7b-1a78-5754-949b-37219beadad6
+
+	measure HTML_KPI_P5_5 =
+			VAR Val = [Equipos Batería Crítica]
+			RETURN "<div style='position:fixed;inset:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:10px;border-left:5px solid #7C3AED;padding:10px 14px;box-shadow:0 2px 6px rgba(15,23,42,0.06);'>"
+			& "<div style='font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;'>🔋 Batería Crítica (&lt;20%)</div>"
+			& "<div style='font-size:22px;font-weight:800;color:#5B21B6;margin-top:2px;'>" & FORMAT(Val, "#,##0") & " eq.</div>"
+			& "<div style='font-size:9.5px;color:#7C3AED;font-weight:700;margin-top:2px;'>Control MDM en campo</div></div>"
+		displayFolder: 09. HTML Content V2
+		lineageTag: 101c3d54-7561-5016-b082-dce29515bbe5
+
+	measure HTML_Tooltip_Gerente_Podio_360 =
+			VAR Nom = COALESCE(SELECTEDVALUE(Dim_Gerentes[NombreGerente]), FIRSTNONBLANK(Dim_Gerentes[NombreGerente], 1))
+			VAR Foto = COALESCE(SELECTEDVALUE(Dim_Gerentes[FotoURL]), FIRSTNONBLANK(Dim_Gerentes[FotoURL], 1))
+			VAR Edad = COALESCE(SELECTEDVALUE(Dim_Gerentes[Edad]), MIN(Dim_Gerentes[Edad]))
+			VAR Exp = COALESCE(SELECTEDVALUE(Dim_Gerentes[AniosExperiencia]), MIN(Dim_Gerentes[AniosExperiencia]))
+			VAR Cargo = COALESCE(SELECTEDVALUE(Dim_Gerentes[Cargo]), FIRSTNONBLANK(Dim_Gerentes[Cargo], 1))
+			VAR Suc = COALESCE(SELECTEDVALUE(Dim_Sucursales[NombreSucursal]), FIRSTNONBLANK(Dim_Sucursales[NombreSucursal], 1))
+			VAR Rk = [Ranking Gerente]
+			VAR Sc = [Score Gerencial (0-100)]
+			VAR Fill = [Fill Rate %]
+			VAR Eri = [ERI %]
+			VAR Rot = [Rotación Inventario (x)]
+			VAR Gmr = [GMROI]
+			VAR IncRD = [Costo Incidencias (RD$)]
+			VAR Med = SWITCH(Rk, 1, "🏆🥇 1er LUGAR", 2, "🥈 2do LUGAR", 3, "🥉 3er LUGAR", "🏅 PUESTO #" & Rk)
+			VAR RingCol = SWITCH(Rk, 1, "#EAB308", 2, "#94A3B8", 3, "#F97316", "#2563EB")
+			VAR BadgeBg = SWITCH(Rk, 1, "#FEF9C3", 2, "#E2E8F0", 3, "#FFEDD5", "#DBEAFE")
+			VAR BadgeTxt = SWITCH(Rk, 1, "#854D0E", 2, "#334155", 3, "#9A3412", "#1E40AF")
+			VAR FillCol = IF(Fill >= 0.95, "#10B981", IF(Fill >= 0.92, "#F59E0B", "#EF4444"))
+			VAR EriCol = IF(Eri >= 0.985, "#10B981", IF(Eri >= 0.975, "#F59E0B", "#EF4444"))
+			VAR RotCol = IF(Rot >= 7, "#2563EB", "#F59E0B")
+			VAR GmrCol = IF(Gmr >= 1.5, "#7C3AED", "#F59E0B")
+			VAR IncCol = IF(IncRD > 500000, "#DC2626", "#F59E0B")
+			VAR Top3Tbl = TOPN(3, ADDCOLUMNS(SUMMARIZE(Dim_Productos, Dim_Productos[SKU], Dim_Productos[NombreProducto]), "V", [Salidas (Und)], "Img", [Img_Producto_Base64]), [V], DESC, Dim_Productos[SKU], ASC)
+			VAR MaxV = MAXX(Top3Tbl, [V])
+			VAR TopProds = CONCATENATEX(Top3Tbl,
+			    VAR prk = RANKX(Top3Tbl, [V], , DESC, DENSE)
+			    VAR pmed = SWITCH(prk, 1, "🥇", 2, "🥈", "🥉")
+			    VAR pct = ROUND(DIVIDE([V], MaxV, 0) * 100, 0)
+			    RETURN "<div style='display:flex;align-items:center;gap:12px;margin-bottom:10px;background:#F8FAFC;padding:6px 10px;border-radius:10px;border:1px solid #E2E8F0;'>"
+			    & "<img src='" & [Img] & "' style='width:44px;height:44px;border-radius:8px;object-fit:cover;border:2px solid #CBD5E1;background:#FFFFFF;flex-shrink:0;'/>"
+			    & "<div style='flex:1;min-width:0;'>"
+			    & "<div style='display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;'><span style='font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & pmed & " " & Dim_Productos[NombreProducto] & "</span><b style='color:#1E3A8A;margin-left:8px;flex-shrink:0;'>" & FORMAT([V], "#,##0") & " und</b></div>"
+			    & "<div style='height:8px;background:#E2E8F0;border-radius:99px;overflow:hidden;'><div style='width:" & pct & "%;height:100%;background:linear-gradient(90deg,#1E3A8A,#0284C7);border-radius:99px;'></div></div></div></div>",
+			    "", [V], DESC)
+			RETURN "<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);padding:18px 22px;border-radius:14px;border:3px solid " & RingCol & ";overflow:hidden;'>"
+			& "<div style='display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,#F0FDFA 0%,#CCFBF1 100%);color:#0F172A;padding:14px 18px;border-radius:12px;border:1px solid #99F6E4;'>"
+			& "<img src='" & Foto & "' style='width:124px;height:124px;border-radius:50%;object-fit:cover;border:5px solid " & RingCol & ";box-shadow:0 4px 14px rgba(15,23,42,0.18);flex-shrink:0;'/>"
+			& "<div style='flex:1;'>"
+			& "<div style='display:inline-block;background:" & BadgeBg & ";color:" & BadgeTxt & ";font-weight:900;font-size:12.5px;padding:3px 12px;border-radius:99px;letter-spacing:0.4px;margin-bottom:6px;'>" & Med & " • SCORE " & FORMAT(Sc, "0.0") & " / 100</div>"
+			& "<div style='font-size:23px;font-weight:900;color:#0F172A;line-height:1.15;'>" & Nom & "</div>"
+			& "<div style='font-size:13.5px;color:#0F766E;font-weight:800;margin-top:4px;'>🏢 " & Suc & "</div>"
+			& "<div style='font-size:12px;color:#475569;margin-top:3px;'>👔 <b>" & Cargo & "</b> &nbsp;|&nbsp; 🎂 <b>" & Edad & " años</b> &nbsp;|&nbsp; ⭐ <b>" & Exp & " años exp.</b></div>"
+			& "</div></div>"
+			& "<table style='width:100%;border-collapse:separate;border-spacing:10px 0;margin:12px -10px;'><tr>"
+			& "<td style='width:25%;background:#FFFFFF;border-top:4px solid " & FillCol & ";border-radius:10px;padding:10px 12px;box-shadow:0 2px 6px rgba(15,23,42,0.07);'><div style='font-size:10.5px;font-weight:800;color:#64748B;'>🎯 FILL RATE</div><div style='font-size:23px;font-weight:900;color:" & FillCol & ";'>" & FORMAT(Fill, "0.0%") & "</div><div style='font-size:10.5px;color:#475569;font-weight:700;'>Meta: &gt; 95.0%</div></td>"
+			& "<td style='width:25%;background:#FFFFFF;border-top:4px solid " & EriCol & ";border-radius:10px;padding:10px 12px;box-shadow:0 2px 6px rgba(15,23,42,0.07);'><div style='font-size:10.5px;font-weight:800;color:#64748B;'>📋 EXACTITUD ERI</div><div style='font-size:23px;font-weight:900;color:" & EriCol & ";'>" & FORMAT(Eri, "0.0%") & "</div><div style='font-size:10.5px;color:#475569;font-weight:700;'>Físico vs ERP</div></td>"
+			& "<td style='width:25%;background:#FFFFFF;border-top:4px solid " & RotCol & ";border-radius:10px;padding:10px 12px;box-shadow:0 2px 6px rgba(15,23,42,0.07);'><div style='font-size:10.5px;font-weight:800;color:#64748B;'>🔄 ROTACIÓN</div><div style='font-size:23px;font-weight:900;color:" & RotCol & ";'>" & FORMAT(Rot, "0.0") & "x</div><div style='font-size:10.5px;color:#475569;font-weight:700;'>DOH: " & FORMAT([DOH (Días Inventario)], "0") & " días</div></td>"
+			& "<td style='width:25%;background:#FFFFFF;border-top:4px solid " & GmrCol & ";border-radius:10px;padding:10px 12px;box-shadow:0 2px 6px rgba(15,23,42,0.07);'><div style='font-size:10.5px;font-weight:800;color:#64748B;'>💰 GMROI</div><div style='font-size:23px;font-weight:900;color:" & GmrCol & ";'>" & FORMAT(Gmr, "0.00") & "x</div><div style='font-size:10.5px;color:#475569;font-weight:700;'>Retorno Bruto</div></td>"
+			& "</tr></table>"
+			& "<table style='width:100%;border-collapse:separate;border-spacing:14px 0;margin:0 -14px;table-layout:fixed;'><tr>"
+			& "<td style='width:55%;vertical-align:top;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;'><div style='font-size:12.5px;font-weight:900;color:#0F766E;margin-bottom:8px;'>🔥 TOP 3 PRODUCTOS DE MAYOR SALIDA</div>" & TopProds & "</td>"
+			& "<td style='width:45%;vertical-align:top;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;'>"
+			& "<div style='font-size:12.5px;font-weight:900;color:#0F172A;margin-bottom:8px;'>📊 PULSO OPERATIVO E INCIDENCIAS</div>"
+			& "<table style='width:100%;border-collapse:collapse;font-size:12.5px;'>"
+			& "<tr style='border-bottom:1px solid #F1F5F9;'><td style='padding:8px 0;color:#475569;'>📥 Entradas / 📤 Salidas</td><td style='padding:8px 0;text-align:right;font-weight:800;color:#0F172A;'>" & FORMAT([Entradas (Und)], "#,##0") & " / " & FORMAT([Salidas (Und)], "#,##0") & "</td></tr>"
+			& "<tr style='border-bottom:1px solid #F1F5F9;'><td style='padding:8px 0;color:#475569;'>🚚 Transferencias Enviadas</td><td style='padding:8px 0;text-align:right;font-weight:800;color:#0D9488;'>" & FORMAT([Transferencias Enviadas (Und)], "#,##0") & " und</td></tr>"
+			& "<tr style='border-bottom:1px solid #F1F5F9;'><td style='padding:8px 0;color:#475569;'>⚠️ Costo Incidencias</td><td style='padding:8px 0;text-align:right;font-weight:900;color:" & IncCol & ";'>RD$ " & FORMAT(IncRD, "#,##0") & "</td></tr>"
+			& "<tr style='border-bottom:1px solid #F1F5F9;'><td style='padding:8px 0;color:#475569;'>↩️ Dev. Buen Estado / Avería</td><td style='padding:8px 0;text-align:right;font-weight:800;color:#0F172A;'>" & FORMAT([Devoluciones Buen Estado (Und)], "#,##0") & " / <span style='color:#DC2626;'>" & FORMAT([Devoluciones Avería/Vencido (Und)], "#,##0") & "</span></td></tr>"
+			& "<tr><td style='padding:8px 0;color:#475569;'>🚨 Quiebres ROP / 🦴 Huesos</td><td style='padding:8px 0;text-align:right;font-weight:900;color:#DC2626;'>" & FORMAT([SKUs en Quiebre ROP], "#,##0") & " / " & FORMAT([SKUs Hueso (Dead Stock)], "#,##0") & " SKUs</td></tr>"
+			& "</table></td></tr></table></div>"
+		displayFolder: 09. HTML Content V2
+		lineageTag: 93b59158-b1e0-5bd5-b03d-4f74e5a948e9
+
+	measure HTML_Tooltip_Sucursal_Salud_360 =
+			VAR Suc = SELECTEDVALUE(Dim_Sucursales[NombreSucursal], "Red Consolidada Nacional")
+			VAR Nom = SELECTEDVALUE(Dim_Gerentes[NombreGerente], "Equipo Gerencial")
+			VAR Foto = SELECTEDVALUE(Dim_Gerentes[FotoURL], "https://randomuser.me/api/portraits/men/32.jpg")
+			VAR Sync = [Tasa Sincronización %]
+			VAR SyncCol = IF(Sync >= 0.96, "#0D9488", IF(Sync >= 0.93, "#D97706", "#DC2626"))
+			VAR Merma = [Tasa Merma Operativa %]
+			VAR Estado = IF(Sync >= 0.96 && Merma <= 0.05, "✅ OPERACIÓN ÓPTIMA", IF(Sync >= 0.93, "⚠️ ATENCIÓN REQUERIDA", "🚨 ALERTA CRÍTICA"))
+			VAR EstBg = IF(Sync >= 0.96 && Merma <= 0.05, "#DCFCE7", IF(Sync >= 0.93, "#FEF3C7", "#FEE2E2"))
+			VAR EstTxt = IF(Sync >= 0.96 && Merma <= 0.05, "#065F46", IF(Sync >= 0.93, "#92400E", "#991B1B"))
+			RETURN "<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:linear-gradient(180deg,#FFFFFF 0%,#F0FDFA 100%);color:#0F172A;padding:24px 28px;border-radius:14px;border:3px solid #0D9488;display:flex;flex-direction:column;justify-content:space-between;'>"
+			& "<div style='display:flex;align-items:center;gap:20px;border-bottom:2px solid #CCFBF1;padding-bottom:16px;'>"
+			& "<img src='" & Foto & "' style='width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid #0D9488;box-shadow:0 4px 14px rgba(13,148,136,0.22);flex-shrink:0;'/>"
+			& "<div style='flex:1;'>"
+			& "<div style='display:inline-block;background:" & EstBg & ";color:" & EstTxt & ";font-size:12px;font-weight:900;padding:4px 12px;border-radius:99px;margin-bottom:6px;'>" & Estado & "</div>"
+			& "<div style='font-size:23px;font-weight:900;color:#0F172A;'>🏥 " & Suc & "</div>"
+			& "<div style='font-size:13.5px;color:#475569;margin-top:4px;'>👤 Responsable: <b style='color:#0F766E;'>" & Nom & "</b></div>"
+			& "</div></div>"
+			& "<div style='display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;flex:1;'>"
+			& "<div style='background:#FFFFFF;border-left:5px solid #0D9488;padding:16px 18px;border-radius:12px;box-shadow:0 2px 8px rgba(15,23,42,0.06);'><div style='font-size:12px;color:#64748B;font-weight:800;'>📦 STOCK DISPONIBLE REAL (CIERRE)</div><div style='font-size:30px;color:#0D9488;font-weight:900;margin-top:6px;'>" & FORMAT([Stock Disponible Real (Cierre)], "#,##0") & " und</div><div style='font-size:12px;color:#475569;margin-top:4px;'>En Tránsito: <b>" & FORMAT([Stock En Tránsito (Cierre)], "#,##0") & " und</b></div></div>"
+			& "<div style='background:#FFFFFF;border-left:5px solid #F97316;padding:16px 18px;border-radius:12px;box-shadow:0 2px 8px rgba(15,23,42,0.06);'><div style='font-size:12px;color:#64748B;font-weight:800;'>🔒 COMPROMETIDO / BLOQUEADO CALIDAD</div><div style='font-size:26px;color:#EA580C;font-weight:900;margin-top:6px;'>" & FORMAT([Stock Comprometido (Cierre)], "#,##0") & " / " & FORMAT([Stock Bloqueado Calidad (Cierre)], "#,##0") & "</div><div style='font-size:12px;color:#475569;margin-top:4px;'>Exactitud ERI: <b style='color:#0D9488;'>" & FORMAT([ERI %], "0.0%") & "</b></div></div>"
+			& "<div style='background:#FFFFFF;border-left:5px solid #E11D48;padding:16px 18px;border-radius:12px;box-shadow:0 2px 8px rgba(15,23,42,0.06);'><div style='font-size:12px;color:#64748B;font-weight:800;'>⚠️ COSTO TOTAL INCIDENCIAS</div><div style='font-size:28px;color:#BE123C;font-weight:900;margin-top:6px;'>RD$ " & FORMAT([Costo Incidencias (RD$)], "#,##0") & "</div><div style='font-size:12px;color:#475569;margin-top:4px;'>Tasa Merma: <b style='color:#BE123C;'>" & FORMAT(Merma, "0.0%") & "</b> | Dev. Avería: <b>" & FORMAT([Devoluciones Avería/Vencido (Und)], "#,##0") & "</b></div></div>"
+			& "<div style='background:#FFFFFF;border-left:5px solid " & SyncCol & ";padding:16px 18px;border-radius:12px;box-shadow:0 2px 8px rgba(15,23,42,0.06);'><div style='font-size:12px;color:#64748B;font-weight:800;'>📡 SINCRONIZACIÓN TERMINALES MDM</div><div style='font-size:30px;color:" & SyncCol & ";font-weight:900;margin-top:6px;'>" & FORMAT(Sync, "0.0%") & "</div><div style='font-size:12px;color:#475569;margin-top:4px;'>Colas &gt;30m: <b style='color:#DC2626;'>" & FORMAT([Colas Atascadas (>30m)], "#,##0") & "</b> | Desfase Reloj: <b style='color:#D97706;'>" & FORMAT([Alertas Desfase Reloj], "#,##0") & "</b></div></div>"
+			& "</div></div>"
+		displayFolder: 09. HTML Content V2
+		lineageTag: 1abe4280-80c0-567f-9f8e-30b5762252d7
+
+	measure CF_Txt_EstadoMDM = SWITCH(SELECTEDVALUE(Dim_Terminales_Moviles[EstadoMDM]), "Activo", "#065F46", "Mantenimiento", "#92400E", "#991B1B")
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: 32f4d39c-1365-577f-a162-098248b621c3
+
+	measure CF_Bg_EstadoMDM = SWITCH(SELECTEDVALUE(Dim_Terminales_Moviles[EstadoMDM]), "Activo", "#DCFCE7", "Mantenimiento", "#FEF3C7", "#FEE2E2")
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: 73426420-a90a-58ca-bc35-78ca25f0c715
+
+	measure CF_Txt_Bateria = VAR b = AVERAGE(Dim_Terminales_Moviles[BateriaActualPct]) RETURN IF(b < 20, "#991B1B", IF(b < 50, "#92400E", "#065F46"))
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: ca75f3d7-e3ff-5533-9a87-8e3bed5e00fb
+
+	measure CF_Bg_Bateria = VAR b = AVERAGE(Dim_Terminales_Moviles[BateriaActualPct]) RETURN IF(b < 20, "#FEE2E2", IF(b < 50, "#FEF3C7", "#DCFCE7"))
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: e7afc49b-6fb7-5078-be09-14785c1665b9
+
+	measure CF_Txt_Sync = VAR s = [Tasa Sincronización %] RETURN IF(s < 0.94, "#991B1B", IF(s < 0.97, "#92400E", "#065F46"))
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: 9ef97813-79fc-5607-b382-267a090cdd0a
+
+	measure CF_Bg_Sync = VAR s = [Tasa Sincronización %] RETURN IF(s < 0.94, "#FEE2E2", IF(s < 0.97, "#FEF3C7", "#DCFCE7"))
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: ede055b1-bcd4-506f-8133-0f1091be6ebb
+
+	measure CF_Txt_Colas = VAR c = [Colas Atascadas (>30m)] RETURN IF(c >= 3, "#991B1B", IF(c > 0, "#92400E", "#065F46"))
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: 0639b509-77b7-5505-bc83-8535ff5e2a9b
+
+	measure CF_Bg_Colas = VAR c = [Colas Atascadas (>30m)] RETURN IF(c >= 3, "#FEE2E2", IF(c > 0, "#FEF3C7", "#DCFCE7"))
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: ecafe0e6-1eaf-5dc1-b0b8-728ac6ea01d6
+
+	measure CF_Txt_Desfase = VAR d = [Alertas Desfase Reloj] RETURN IF(d >= 3, "#991B1B", IF(d > 0, "#92400E", "#065F46"))
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: 3e5a3f46-b344-51b9-8e66-df7a3a9418c9
+
+	measure CF_Bg_Desfase = VAR d = [Alertas Desfase Reloj] RETURN IF(d >= 3, "#FEE2E2", IF(d > 0, "#FEF3C7", "#DCFCE7"))
+		displayFolder: 08. Terminales Móviles y MDM
+		lineageTag: 6c73f1c8-cc4b-51d8-b22a-b912641fbbee
+
+	measure 'Puesto Podio' = VAR r = [Ranking Gerente] RETURN SWITCH(r, 1, "🏆🥇 #1", 2, "🥈 #2", 3, "🥉 #3", "🏅 #" & r)
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 3360eac2-e818-55e8-9a5b-5285f0e5f285
+
+	measure CF_P4_Txt_Podio = SWITCH([Ranking Gerente], 1, "#854D0E", 2, "#334155", 3, "#9A3412", "#1E3A8A")
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: c7b65290-3935-5de8-8a51-9d869d02cdac
+
+	measure CF_P4_Bg_Podio = SWITCH([Ranking Gerente], 1, "#FEF9C3", 2, "#E2E8F0", 3, "#FFEDD5", "#EFF6FF")
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 4b669178-8944-5dc4-ba23-17529ae622bc
+
+	measure CF_P4_Txt_Score = VAR v = [Score Gerencial (0-100)] RETURN IF(v >= 90, "#065F46", IF(v >= 80, "#92400E", "#991B1B"))
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: a41fe61d-8631-5914-9255-80c1a41733c2
+
+	measure CF_P4_Bg_Score = VAR v = [Score Gerencial (0-100)] RETURN IF(v >= 90, "#DCFCE7", IF(v >= 80, "#FEF3C7", "#FEE2E2"))
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: f2715a86-9c8a-5383-8ee0-fcdcf8202f2f
+
+	measure CF_P4_Txt_Fill = VAR v = [Fill Rate %] RETURN IF(v >= 0.95, "#065F46", IF(v >= 0.92, "#92400E", "#991B1B"))
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: f523c167-1ba0-5e3e-b2f6-fb2096da6712
+
+	measure CF_P4_Bg_Fill = VAR v = [Fill Rate %] RETURN IF(v >= 0.95, "#DCFCE7", IF(v >= 0.92, "#FEF3C7", "#FEE2E2"))
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 2494c554-b4d8-5665-a07d-b91dafc1ffd5
+
+	measure CF_P4_Txt_ERI = VAR v = [ERI %] RETURN IF(v >= 0.985, "#065F46", IF(v >= 0.975, "#92400E", "#991B1B"))
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: f3069165-c4bf-5779-a908-30e68c6a7dd3
+
+	measure CF_P4_Bg_ERI = VAR v = [ERI %] RETURN IF(v >= 0.985, "#DCFCE7", IF(v >= 0.975, "#FEF3C7", "#FEE2E2"))
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 5937ede0-4d7f-53fb-ab75-4e2ba3874a0c
+
+	measure CF_P4_Txt_Rot = VAR v = [Rotación Inventario (x)] RETURN IF(v >= 7.5, "#065F46", IF(v >= 6.0, "#92400E", "#991B1B"))
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: a9843646-f0ee-5338-a773-4fcb4e3f0eac
+
+	measure CF_P4_Bg_Rot = VAR v = [Rotación Inventario (x)] RETURN IF(v >= 7.5, "#DCFCE7", IF(v >= 6.0, "#FEF3C7", "#FEE2E2"))
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 3a048759-0571-5698-89f7-c9766e7a27a4
+
+	measure CF_P4_Txt_GMROI = VAR v = [GMROI] RETURN IF(v >= 1.5, "#065F46", IF(v >= 1.0, "#92400E", "#991B1B"))
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 785510d3-37d4-563e-bfbe-3983e39ecc40
+
+	measure CF_P4_Bg_GMROI = VAR v = [GMROI] RETURN IF(v >= 1.5, "#DCFCE7", IF(v >= 1.0, "#FEF3C7", "#FEE2E2"))
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: e9ed06e7-4bc9-5cda-a157-eda5a793a8f6
+
+	measure CF_P4_Txt_Inc = VAR v = [Costo Incidencias (RD$)] RETURN IF(v <= 350000, "#065F46", IF(v <= 650000, "#92400E", "#991B1B"))
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 27c69876-b291-5ce6-a618-35a42f685a74
+
+	measure CF_P4_Bg_Inc = VAR v = [Costo Incidencias (RD$)] RETURN IF(v <= 350000, "#DCFCE7", IF(v <= 650000, "#FEF3C7", "#FEE2E2"))
+		displayFolder: 07. Sucursales, Gerentes y Rotación
+		lineageTag: 69c289d0-2252-56a3-b7bf-b69cfd8b04a0
+
 	column Dummy
 		dataType: string
 		isHidden

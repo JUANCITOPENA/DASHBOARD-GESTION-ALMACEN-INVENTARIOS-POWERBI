@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p3_combo_merma_mes",
   "position": {
-    "x": 726,
+    "x": 814,
     "y": 220,
     "z": 41,
     "height": 268,
-    "width": 698,
+    "width": 614,
     "tabOrder": 41
   },
   "visual": {
