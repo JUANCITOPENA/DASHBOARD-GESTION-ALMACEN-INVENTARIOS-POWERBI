@@ -7,13 +7,15 @@
     "p3_perecederos_merma",
     "p4_sucursales_gerentes",
     "p5_terminales_mdm",
+    "p6_conclusiones",
     "pag_autor",
     "tt_producto_lote_360",
     "tt_categoria_detalle",
     "tt_merma_mensual",
     "tt_abc_impacto",
     "tt_gerente_podio_360",
-    "tt_sucursal_salud_360"
+    "tt_sucursal_salud_360",
+    "tt_estatus_stock"
   ],
   "activePageName": "p0_portada"
 }

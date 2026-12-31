@@ -3,7 +3,7 @@
   "name": "p3_sb_6",
   "position": {
     "x": 10,
-    "y": 362,
+    "y": 410.0,
     "z": 106,
     "width": 158,
     "height": 40,
@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'👤 6. Autor'"
+                  "Value": "'👤 7. Autor'"
                 }
               }
             },

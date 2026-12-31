@@ -240,7 +240,7 @@
             "section": {
               "expr": {
                 "Literal": {
-                  "Value": "'tt_categoria_detalle'"
+                  "Value": "'tt_sucursal_salud_360'"
                 }
               }
             }

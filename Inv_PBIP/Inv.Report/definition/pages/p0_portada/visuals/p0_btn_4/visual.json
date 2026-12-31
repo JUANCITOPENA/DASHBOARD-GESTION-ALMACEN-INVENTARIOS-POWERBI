@@ -3,9 +3,9 @@
   "name": "p0_btn_4",
   "position": {
     "x": 77.4061433447099,
-    "y": 740.19624573378837,
+    "y": 718.0,
     "z": 13,
-    "height": 50,
+    "height": 44.0,
     "width": 320,
     "tabOrder": 13
   },
@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'  👤  6. Acerca del Autor'"
+                  "Value": "'  👤  7. Acerca del Autor'"
                 }
               }
             },

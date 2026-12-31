@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p4_tabla_gerentes",
   "position": {
-    "x": 8.2935153583617751,
+    "x": 8.293515358361775,
     "y": 492.08191126279866,
     "z": 70,
-    "height": 304.09556313993176,
-    "width": 1419.5733788395905,
+    "height": 314.0,
+    "width": 1422.0,
     "tabOrder": 70
   },
   "visual": {
@@ -23,41 +23,28 @@
                       "Entity": "Dim_Gerentes"
                     }
                   },
-                  "Property": "FotoURL"
-                }
-              },
-              "queryRef": "Dim_Gerentes.FotoURL",
-              "nativeQueryRef": "FotoURL",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dim_Gerentes"
-                    }
-                  },
                   "Property": "NombreGerente"
                 }
               },
               "queryRef": "Dim_Gerentes.NombreGerente",
-              "nativeQueryRef": "NombreGerente",
+              "nativeQueryRef": "Gerente",
+              "displayName": "Gerente",
               "active": true
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Dim_Sucursales"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "NombreSucursal"
+                  "Property": "Sucursal Gerente"
                 }
               },
-              "queryRef": "Dim_Sucursales.NombreSucursal",
-              "nativeQueryRef": "NombreSucursal",
+              "queryRef": "_Medidas.Sucursal Gerente",
+              "nativeQueryRef": "Sucursal",
+              "displayName": "Sucursal",
               "active": true
             },
             {
@@ -73,7 +60,8 @@
               },
               "queryRef": "_Medidas.Puesto Podio",
               "nativeQueryRef": "Puesto Podio",
-              "active": true
+              "active": true,
+              "displayName": "Podio"
             },
             {
               "field": {
@@ -88,7 +76,8 @@
               },
               "queryRef": "_Medidas.Score Gerencial (0-100)",
               "nativeQueryRef": "Score Gerencial (0-100)",
-              "active": true
+              "active": true,
+              "displayName": "Score"
             },
             {
               "field": {
@@ -103,7 +92,8 @@
               },
               "queryRef": "_Medidas.Fill Rate %",
               "nativeQueryRef": "Fill Rate %",
-              "active": true
+              "active": true,
+              "displayName": "Fill Rate"
             },
             {
               "field": {
@@ -118,7 +108,8 @@
               },
               "queryRef": "_Medidas.ERI %",
               "nativeQueryRef": "ERI %",
-              "active": true
+              "active": true,
+              "displayName": "ERI %"
             },
             {
               "field": {
@@ -133,7 +124,8 @@
               },
               "queryRef": "_Medidas.Rotación Inventario (x)",
               "nativeQueryRef": "Rotación Inventario (x)",
-              "active": true
+              "active": true,
+              "displayName": "Rotación"
             },
             {
               "field": {
@@ -148,7 +140,8 @@
               },
               "queryRef": "_Medidas.GMROI",
               "nativeQueryRef": "GMROI",
-              "active": true
+              "active": true,
+              "displayName": "GMROI"
             },
             {
               "field": {
@@ -163,7 +156,8 @@
               },
               "queryRef": "_Medidas.Transferencias Enviadas (Und)",
               "nativeQueryRef": "Transferencias Enviadas (Und)",
-              "active": true
+              "active": true,
+              "displayName": "Transf. (Und)"
             },
             {
               "field": {
@@ -178,7 +172,8 @@
               },
               "queryRef": "_Medidas.Costo Incidencias (RD$)",
               "nativeQueryRef": "Costo Incidencias (RD$)",
-              "active": true
+              "active": true,
+              "displayName": "Incidencias RD$"
             },
             {
               "field": {
@@ -193,10 +188,29 @@
               },
               "queryRef": "_Medidas.SKUs Hueso (Dead Stock)",
               "nativeQueryRef": "SKUs Hueso (Dead Stock)",
-              "active": true
+              "active": true,
+              "displayName": "SKUs Hueso"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Score Gerencial (0-100)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -213,7 +227,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "6D"
                 }
               }
             },
@@ -855,6 +869,162 @@
       "total": [
         {
           "properties": {}
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "195D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dim_Gerentes.NombreGerente"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "250D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Sucursal Gerente"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Puesto Podio"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Score Gerencial (0-100)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Fill Rate %"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.ERI %"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Rotación Inventario (x)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.GMROI"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Transferencias Enviadas (Und)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "150D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Costo Incidencias (RD$)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.SKUs Hueso (Dead Stock)"
+          }
         }
       ]
     },

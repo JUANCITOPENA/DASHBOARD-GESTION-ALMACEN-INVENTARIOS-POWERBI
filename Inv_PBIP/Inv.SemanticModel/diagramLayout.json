@@ -1,0 +1,204 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1838.1114754176745,
+            "y": 0
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "d64f2c09-6525-577b-bef8-2e05fb3d83d4",
+          "size": {
+            "height": 824,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 1089.1114754176742,
+            "y": 784
+          },
+          "nodeIndex": "Dim_Asignacion_Equipos",
+          "nodeLineageTag": "33dcbc0d-fa05-5130-8e70-26a1c9521829",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 880.58954213106244,
+            "y": -50
+          },
+          "nodeIndex": "Dim_Gerentes",
+          "nodeLineageTag": "c5ba2161-4611-59e0-8d6c-14d8adb435a1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 196.8022419935478,
+            "y": 3
+          },
+          "nodeIndex": "Dim_Lotes",
+          "nodeLineageTag": "7a92fdbc-ba91-569b-8c0e-e4becd340b15",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 51,
+            "y": 323.76803100721054
+          },
+          "nodeIndex": "Dim_Productos",
+          "nodeLineageTag": "c5b526c1-f2bb-5f70-9b1d-cbce4b327ff9",
+          "size": {
+            "height": 421,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 619.09214332996271,
+            "y": 819.89917834375956
+          },
+          "nodeIndex": "Dim_Sucursales",
+          "nodeLineageTag": "526507f5-e223-5c9a-8cea-373efa611f8b",
+          "size": {
+            "height": 258,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1235.8559002046454,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Terminales_Moviles",
+          "nodeLineageTag": "af2eab6e-2c1e-5b8c-9e1d-5e6d16ca663f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 74.101497623243176,
+            "y": 767.24813102763892
+          },
+          "nodeIndex": "Dim_Tiempo",
+          "nodeLineageTag": "76300b02-b456-5bf5-8ef0-9976e6a03285",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 379.26626537593756,
+            "y": 336.40194378038382
+          },
+          "nodeIndex": "Fact_Inventario_Stock",
+          "nodeLineageTag": "d53a44df-9c6e-5d6c-9f40-1f8bc7450862",
+          "size": {
+            "height": 400,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1041.3293469775517,
+            "y": 349.24663139786435
+          },
+          "nodeIndex": "Fact_Movimientos_Merma",
+          "nodeLineageTag": "fa4b91a2-e0a0-5428-b86b-08c5ea1b1e82",
+          "size": {
+            "height": 341,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 727.42801418406657,
+            "y": 334.29396338850756
+          },
+          "nodeIndex": "Fact_Operaciones_Sucursales",
+          "nodeLineageTag": "910a2ed7-8b9e-545d-a4e3-055705117780",
+          "size": {
+            "height": 413,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 547.96773743461745,
+            "y": 0
+          },
+          "nodeIndex": "Fact_Snapshots_Inventario",
+          "nodeLineageTag": "ba7d3200-4c86-57b4-be6e-9808babe420f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 1365.9926460470349,
+            "y": 342.3959006725463
+          },
+          "nodeIndex": "Fact_Telemetria_Terminales",
+          "nodeLineageTag": "889b03ec-cfd9-5bc9-b1ed-b0b6314e8a56",
+          "size": {
+            "height": 369,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 1505.1114754176742,
+            "y": 760
+          },
+          "nodeIndex": "Param_Dias_Hueso",
+          "nodeLineageTag": "9f4c41fa-d9bf-5ced-9e5e-26eab1407fc5",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 13
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}
