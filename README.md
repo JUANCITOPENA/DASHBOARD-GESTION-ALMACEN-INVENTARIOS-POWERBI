@@ -20,13 +20,37 @@
 
 ---
 
-## 📖 1. Resumen Ejecutivo del Proyecto
+## 📖 1. Caso de Portafolio: Data Analytics & Data Science Aplicado a Retail y Cadena de Suministro
 
-**Gestión de Inventario y Perecederos 360°** es una plataforma analítica End-to-End construida bajo arquitectura modular **Power BI Project (`PBIP` / `PBIR` / `TMDL`)**, diseñada para resolver el control integral de inventario, rotación ABC, vencimientos FEFO, desempeño gerencial por sucursal y telemetría de terminales móviles (MDM) en **Pesos Dominicanos (`RD$`)**.
+> **Perfil del Proyecto:** Solución analítica End-to-End diseñada con estándar de **Data Analyst & Data Scientist Senior** para transformar datos transaccionales de almacén, perecederos, sucursales y telemetría móvil en **decisiones ejecutivas medibles en Pesos Dominicanos (`RD$`)**.
 
-- **Modelo Semántico:** Constelación de **5 tablas de hechos**, **7 dimensiones**, **1 parámetro dinámico (`Param_Dias_Hueso`)** y **155 medidas DAX/HTML**.
-- **Navegación Unificada:** **Portada por defecto (`p0_portada`)** con **7 accesos directos** + **Sidebar lateral sincronizado** con resaltado activo en todas las páginas (`1..6` + `7. Autor`).
-- **Visualización Avanzada:** **7 Tooltips Panorámicos HTML/SVG** con **18 fotos reales de productos** (`Img_Producto_Base64`) y **6 fotos reales de gerentes** (`Img_Gerente_Base64`) embebidas en Base64 (100% offline, cero dependencias externas).
+### 🚨 1.1 El Problema de Negocio
+En operaciones de retail y distribución con productos **perecederos y secos**, la rentabilidad suele erosionarse de forma silenciosa por cinco puntos ciegos simultáneos:
+1. **Pérdidas por caducidad (Merma):** falta de control **FEFO** (*First Expired, First Out*) por lote y ventana de vencimiento (`0–3d`, `4–7d`, `8–15d`).
+2. **Quiebres de stock vs. capital atrapado:** desbalance entre SKUs Clase A agotados (pérdida de venta) y productos sin movimiento (`>90 días` / *Dead Stock*) que inmovilizan liquidez.
+3. **Ceguera gerencial por sucursal:** ausencia de un índice objetivo para comparar el rendimiento real de cada gerente (Fill Rate, exactitud de inventario ERI, rotación y costo de incidencias).
+4. **Fallas ocultas en la operación móvil (MDM):** escáneres y terminales con colas atascadas (`>30m`), desfase de reloj (NTP) o batería crítica que generan descuadres entre el inventario físico y el ERP.
+5. **Reportes estáticos sin capacidad de acción:** dashboards sobrecargados con scroll, sin contexto visual del producto/responsable ni prioridades claras de ejecución.
+
+### 💡 1.2 ¿Por Qué Esta Solución? (Enfoque Técnico & Analítico)
+En lugar de un reporte descriptivo convencional, se diseñó una **arquitectura analítica modular y versionable (`PBIP` / `PBIR` / `TMDL`)** que une ingeniería de datos, modelado estadístico/financiero y storytelling ejecutivo:
+- **Ingeniería y Modelado (Kimball Constelación):** 5 tablas de hechos + 7 dimensiones + 1 parámetro dinámico (`Param_Dias_Hueso`), auditados 1:1 entre **SQL Server** (`DW_Inventario_Perecederos_V2_Terminales_Gerentes.sql`) y **Excel** (`OrigenExcel`).
+- **Analítica Avanzada en DAX (155 Medidas):** clasificación **ABC / Pareto (`80/15/5`)**, rentabilidad **GMROI**, cobertura **DOH**, exactitud **ERI %**, **Score Gerencial compuesto (`0–100`)** y alertas FEFO por lote.
+- **Experiencia Ejecutiva Zero-Friction:** 8 páginas sin scroll (`1440×810`), portada de inicio por defecto con 7 accesos, sidebar sincronizado y **7 Tooltips Panorámicos HTML/SVG** con **18 fotos reales de productos** y **6 fotos reales de gerentes** embebidas en Base64 (100% offline).
+
+### 🔍 1.3 Qué Descubrimos (Principales Hallazgos)
+- **Presión inmediata en perecederos (FEFO):** los lotes en ventana crítica (`0–7 días`) concentran un riesgo financiero inmediato que requiere despacho prioritario y liquidación táctica en 24–48 horas para evitar merma total.
+- **Concentración de incidencias operativas:** el costo de incidencias y averías se concentra desproporcionadamente en sucursales específicas, señalando oportunidades claras de auditoría en recepción y cadena de frío.
+- **Brecha de desempeño gerencial:** el ranking ponderado (`Score 0–100`) evidencia un benchmark interno claro (gerente líder en Fill Rate, ERI y rotación) cuyas prácticas pueden replicarse para reducir quiebres ROP en más de un 25%.
+- **Riesgo silencioso en telemetría MDM:** los equipos con desfase de reloj y colas de sincronización `>30m` explican parte de la fricción operativa entre almacén físico y ERP.
+
+### 🏆 1.4 Qué Logramos (Impacto y Entregables)
+| Dimensión | Entregable / Logro Clave | Valor para el Negocio |
+| :--- | :--- | :--- |
+| **📊 Visibilidad 360°** | 8 páginas ejecutivas + 7 Tooltips panorámicos HTML/SVG | Diagnóstico completo en segundos sin salir del lienzo ni usar scroll. |
+| **🧮 Rigor Analítico** | 155 medidas DAX blindadas (`COALESCE`/`DIVIDE`) + 5 tablas de hechos | Cero inconsistencias numéricas; métricas financieras (`RD$`) listas para auditoría. |
+| **⚡ Acción Inmediata** | Página 6 dedicada a **Conclusiones, Storytelling y Plan P0/P1/P2** | Convierte hallazgos en decisiones concretas con responsables y plazos (`24–48h` a `15d`). |
+| **📑 Documentación Pro** | Informe ejecutivo de **40 Preguntas de Negocio BI** (Word y PDF) | Trazabilidad completa desde el dato crudo en SQL hasta la junta directiva. |
 
 ---
 
