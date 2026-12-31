@@ -123,6 +123,9 @@
 ---
 
 ### 📋 Página 6 — Conclusiones Ejecutivas, Storytelling y Plan de Acción Urgente
+<div align="center">
+  <img src="assets/Screenshot_P6_Conclusiones.png" alt="Página 6 Conclusiones Ejecutivas y Plan de Acción Urgente" width="95%" style="border-radius: 12px;" />
+</div>
 - **Qué tiene:**
   - **Panel Lateral de 6 KPIs Verticales 360°** (`HTML_P6_KPIs_Verticales`) con semáforos dinámicos en vivo.
   - **4 Tarjetas Storytelling de Hallazgos Clave** (`HTML_P6_Storytelling_Hallazgos`): `🚨 URGENTE` Caducidad FEFO, `⚠️ ATENCIÓN` Sucursal con mayor incidencia, `✅ FORTALEZA` Gerente líder del ranking y `📡 MDM` Integridad de terminales móviles.
@@ -140,6 +143,9 @@
 ---
 
 ### 👤 Página 7 — Acerca del Autor y Arquitectura
+<div align="center">
+  <img src="assets/Screenshot_7.png" alt="Página 7 Acerca del Autor" width="95%" style="border-radius: 12px;" />
+</div>
 - **Qué tiene:** Perfil técnico del autor, enlaces interactivos a LinkedIn, GitHub y YouTube, y créditos de arquitectura.
 
 ---
@@ -191,6 +197,9 @@
 ---
 
 ### 4.5 `TT_Estatus_Stock_360` (`HTML_Tooltip_Estatus_Stock` — `880 × 580 px`)
+<div align="center">
+  <img src="assets/Screenshot_TT_Estatus_Stock.png" alt="Tooltip Estatus de Stock 360" width="760" style="border-radius: 12px;" />
+</div>
 - **Dónde se usa:** Gráfico circular de `EstatusStock` (Página 1).
 - **Qué muestra y de dónde viene:** Semáforo del estatus seleccionado, tarjeta destacada con **foto grande (`136×136 px`)** del producto principal de ese estatus + tabla Top 4 con foto, stock, días reales para vencer (`CALCULATE([Ej_Dias_Para_Vencer], Fact_Inventario_Stock)`) y valor en `RD$`.
 - **Decisión que habilita:** Ver al instante los productos más críticos dentro de cada porción del gráfico circular (Óptimo, Bajo Stock, Crítico).
@@ -198,6 +207,9 @@
 ---
 
 ### 4.6 `TT_Gerente_Podio_360` (`HTML_Tooltip_Gerente_Podio_360` — `940 × 640 px`)
+<div align="center">
+  <img src="assets/Screenshot_TT_Gerente_Podio.png" alt="Tooltip Gerente Podio 360" width="760" style="border-radius: 12px;" />
+</div>
 - **Dónde se usa:** Tabla de Ranking Gerencial y gráfico de Operaciones por Sucursal (Página 4).
 - **Qué muestra y de dónde viene:** Foto real Base64 del gerente (`Img_Gerente_Base64`), puesto en el podio (`#1` a `#6`), Score Gerencial, Fill Rate, ERI, Rotación, GMROI, Top 3 productos de mayor salida con foto real y pulso de incidencias/quiebres.
 - **Decisión que habilita:** Revisión 1-a-1 de desempeño gerencial con soporte visual completo en comités ejecutivos.
@@ -205,6 +217,9 @@
 ---
 
 ### 4.7 `TT_Sucursal_Salud_360` (`HTML_Tooltip_Sucursal_Salud_360` — `940 × 600 px`)
+<div align="center">
+  <img src="assets/Screenshot_TT_Sucursal_Salud.png" alt="Tooltip Sucursal Salud 360" width="760" style="border-radius: 12px;" />
+</div>
 - **Dónde se usa:** Gráfico de Incidencias (Página 4) y gráficos/tabla de Terminales MDM (Página 5).
 - **Qué muestra y de dónde viene:** Sucursal y gerente real (con resolución dinámica de sucursal de mayor impacto según contexto MDM o Incidencias), foto real Base64, stock disponible real, comprometido/bloqueado, costo de incidencias y tasa de sincronización MDM.
 - **Decisión que habilita:** Detectar rápidamente qué sucursal y responsable concentran incidencias o fallas de sincronización móvil.
